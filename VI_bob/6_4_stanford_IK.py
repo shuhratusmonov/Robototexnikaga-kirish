@@ -22,4 +22,7 @@ if __name__ == '__main__':
         cand = [c for c in cand if c is not None]
         assert all(np.allclose(fk_space(M, S, c), T) for c in cand)
         assert any(np.allclose(np.r_[wrap(c[[0, 1]] - t[[0, 1]]), c[2] - t[2], wrap(c[3:] - t[3:])], 0, atol=1e-6) for c in cand)
+    for t5 in (0, np.pi):                                                 # bilak singulyarliklari
+        T = fk_space(M, S, np.array([0.3, 0.5, 0.2, 0.4, t5, 0.3]))
+        assert np.allclose(fk_space(M, S, ik_stanford(T)), T)
     print("barcha sinovlar o'tdi")

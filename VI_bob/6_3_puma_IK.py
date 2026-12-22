@@ -23,4 +23,6 @@ if __name__ == '__main__':
     t = np.radians([20, 30, 40, 25, 0, 15]); T = fk_space(M, S, t)        # bilak singulyarligi
     th = ik_puma(T, (1, 1), 1); assert np.allclose(fk_space(M, S, th), T)
     print('theta5 = 0 da: theta4 + theta6 =', np.degrees(th[3] + th[5]).round(2), '(40 bo\'lishi kerak)')
+    t = np.radians([20, 30, 40, 25, 180, 15]); T = fk_space(M, S, t)      # ikkinchi singulyarlik: theta5 = 180
+    assert all(np.allclose(fk_space(M, S, f[3]), T) for f in all_solutions(T))
     print("barcha sinovlar o'tdi")

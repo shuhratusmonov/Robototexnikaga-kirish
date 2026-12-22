@@ -24,7 +24,7 @@ def ik_stanford(T, arm=1, wrist=1):
     Rw = R03.T @ R @ M[:3, :3].T
     b = np.arctan2(wrist * np.hypot(Rw[0, 1], Rw[0, 2]), Rw[0, 0])
     if abs(np.sin(b)) < 1e-9:
-        t4, t6 = 0.0, np.arctan2(Rw[2, 1], Rw[1, 1])
+        t4, t6 = 0.0, np.arctan2(-Rw[1, 2], Rw[1, 1])      # b = 0 va b = +-pi uchun ham
     else:
         t4 = np.arctan2(Rw[1, 0] / np.sin(b), -Rw[2, 0] / np.sin(b))
         t6 = np.arctan2(Rw[0, 1] / np.sin(b), Rw[0, 2] / np.sin(b))
