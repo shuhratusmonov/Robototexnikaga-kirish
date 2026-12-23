@@ -13,3 +13,17 @@ for mode, name in (("ct", "vazifalar fazosidagi HM"), ("jt", "J^T PD + g")):
 assert abs(res["ct"][0] - 11.14) < 0.05 and res["ct"][1] < 0.3
 assert res["jt"][1] > 30.0
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Aylana bo'ylab harakatdagi kuzatish xatosi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    for mode, nom in (("ct", "vazifalar fazosidagi HM"), ("jt", "J^T PD + g")): t, E = sim_task(mode, T=2.0); ax.plot(t, 1000 * E, label=nom)
+    ax.set_xlabel("vaqt, s (bir aylanish 1 s)"); ax.set_ylabel("ishchi organ xatosi, mm"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

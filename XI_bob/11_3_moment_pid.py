@@ -24,3 +24,17 @@ assert abs(res["PD"][0] - 0.499) < 0.002 and abs(res["PD"][0] - ess) < 0.01
 assert abs(res["PD+g"][0]) < 1e-4 and abs(res["PID"][0]) < 1e-3
 assert abs(res["PID"][1] - 24.6) < 0.2
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """PD, PD+g va PID boshqaruvida bo'g'im burchagi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7.5, 4.5))
+    for name, c in ctr.items(): o = sim_joint(c, thd, T=2.0); ax.plot(o[:, 0], 30 - np.degrees(o[:, 2]), label=name)
+    ax.axhline(30, color="black", ls="--", lw=1, label="topshiriq"); ax.set_xlim(0, 1); ax.set_xlabel("vaqt, s"); ax.set_ylabel("theta, grad"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

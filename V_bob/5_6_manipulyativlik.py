@@ -32,3 +32,23 @@ if __name__ == '__main__':
         Jv = T[:3, :3] @ jacobian_body(B, th)[3:]
         print('kobot', t, 'J_v: mu1 =', round(measures(Jv)[1], 2))
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Uch konfiguratsiyadagi tezlik va kuch ellipslari."""
+    import matplotlib.pyplot as plt
+    a = np.linspace(0, 2 * np.pi, 200); doira = np.vstack([np.cos(a), np.sin(a)])
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4.8), sharex=True, sharey=True)
+    for ax_i, t2 in zip(ax, (30, 90, 135)):
+        q = np.radians(t2); J = J2R(0, q); E = np.array([L1, 0]); U = E + L2 * np.array([np.cos(q), np.sin(q)])
+        ax_i.plot([0, E[0], U[0]], [0, E[1], U[1]], "o-", color="gray", lw=4)
+        v = U[:, None] + 0.4 * J @ doira; f = U[:, None] + 0.02 * np.linalg.inv(J).T @ doira
+        ax_i.plot(*v, color="tab:blue", label="tezlik"); ax_i.plot(*f, color="tab:red", ls="--", label="kuch")
+        ax_i.set_aspect("equal"); ax_i.set_title(f"theta2 = {t2} grad, mu1 = {measures(J)[1]:.2f}"); ax_i.set_xlabel("x, m")
+    ax[0].set_ylabel("y, m"); ax[0].legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -47,3 +47,20 @@ if __name__ == '__main__':
     f_sim = 1 / (2 * np.mean(np.diff(X[zc, 0]))); print(f'simulyatsiyadagi tebranish chastotasi {f_sim:.1f} Hz')
     assert abs(f_sim - 24.4) < 0.5
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Ishqalanish egri chizig'i va elastik bo'g'imning tebranishi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    w = np.linspace(1e-4, 1, 500); ax1.plot(w, friction(w), color="tab:blue"); ax1.plot(-w, friction(-w), color="tab:blue")
+    ax1.plot(w, 4 + 2 * w, "--", color="gray", label="Stribek effektisiz"); ax1.plot(-w, -4 - 2 * w, "--", color="gray")
+    ax1.set_xlabel("bo'g'im tezligi, rad/s"); ax1.set_ylabel("ishqalanish momenti, N·m"); ax1.legend()
+    ax2.plot(1e3 * X[:, 0], 1e3 * (X[:, 1] - X[:, 2])); ax2.set_xlim(0, 200)
+    ax2.set_xlabel("vaqt, ms"); ax2.set_ylabel("elastik buralish, mrad"); ax2.set_title(f"tebranish chastotasi {f_sim:.1f} Hz")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

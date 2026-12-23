@@ -44,3 +44,19 @@ if __name__ == '__main__':
     P = np.eye(2) - A.T @ np.linalg.solve(A @ Mi @ A.T, A @ Mi)                               # (8.44)
     assert np.linalg.matrix_rank(P) == 1 and np.allclose(P @ A.T, 0)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Effektiv massa: yo'nalishga bog'liqligi va robot holati."""
+    import matplotlib.pyplot as plt
+    a = np.linspace(0, 2 * np.pi, 361)
+    fig, ax = plt.subplots(figsize=(6, 6), subplot_kw=dict(polar=True))
+    for t in ([30, 90], [30, 45], [0, 120]):
+        ax.plot(a, [m_dir(np.radians(t), [np.cos(b), np.sin(b)]) for b in a], label=f"theta = ({t[0]}°, {t[1]}°)")
+    ax.set_title("effektiv massa, kg (burchak - harakat yo'nalishi)"); ax.legend(loc="lower right", bbox_to_anchor=(1.15, -0.1)); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

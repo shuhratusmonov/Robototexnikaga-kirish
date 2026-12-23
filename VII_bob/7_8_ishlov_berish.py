@@ -19,3 +19,21 @@ if __name__ == '__main__':
     assert abs(deformatsiya(F, 1500) - 0.2) < 1e-12 and round(1500 * T / 3) == 75
     assert c['robot katagi'] < c["5 o'qli CNC"] and round(tejam) == 68667
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Deformatsiya va tannarxning partiya hajmiga bog'liqligi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    nom, k = ["sanoat roboti", "parallel stanok", "CNC frezer"], [1500.0, 15000.0, 50000.0]
+    ax1.bar_label(ax1.bar(nom, [deformatsiya(F, q) for q in k]), fmt="%.3f"); ax1.axhline(T / 3, color="tab:red", ls="--", label="ruxsat etilgan (T/3)")
+    ax1.set_ylabel("deformatsiya, mm"); ax1.legend()
+    p = range(5, 301)
+    ax2.plot(p, [tannarx(38.0, 9.5, 0.9, 120, i) for i in p], label="robot katagi"); ax2.plot(p, [tannarx(95.0, 6.0, 0.7, 150, i) for i in p], label="5 o'qli CNC")
+    ax2.set_xlabel("partiya hajmi, dona"); ax2.set_ylabel("tannarx, $/dona"); ax2.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

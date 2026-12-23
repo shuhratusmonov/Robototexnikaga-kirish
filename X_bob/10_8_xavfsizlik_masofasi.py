@@ -26,3 +26,19 @@ if __name__ == '__main__':
     assert np.allclose([S0, rows[1][2], S1], [640, 768, 480])
     assert abs(cell_area(S0) - 11.42) < 0.01 and abs(dA - 2.06) < 0.01
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Xavfsizlik masofasining robot to'xtash vaqtiga bog'liqligi."""
+    import matplotlib.pyplot as plt
+    t = np.linspace(0.05, 0.6, 300); fig, ax = plt.subplots(figsize=(7, 4.5))
+    for d, c in ((14, "tab:blue"), (30, "tab:orange")):
+        ax.plot(t, [safety_distance(0.04 + i, d) for i in t], color=c, label=f"parda aniqligi d = {d} mm")
+        ax.plot([r[0] for r in rows if r[1] == d], [r[2] for r in rows if r[1] == d], "o", color=c)
+    ax.set_xlabel("robotning to'xtash vaqti, s"); ax.set_ylabel("xavfsizlik masofasi S, mm"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

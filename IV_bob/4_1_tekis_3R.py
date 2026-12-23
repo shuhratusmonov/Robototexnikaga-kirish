@@ -29,3 +29,22 @@ for _ in range(1000):
     q = rng.uniform(-np.pi, np.pi, 3); px, py, _ = fk_3r_formula(L, q)
     assert np.hypot(px, py) <= L.sum() + 1e-12
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """3R manipulyatorning holati."""
+    import matplotlib.pyplot as plt
+    c = np.cumsum(th); P = np.vstack([np.zeros(2), np.cumsum(np.c_[L*np.cos(c), L*np.sin(c)], axis=0)])
+    fig, ax = plt.subplots(figsize=(6, 6))
+    a = np.linspace(0, 2*np.pi, 300); ax.plot(L.sum()*np.cos(a), L.sum()*np.sin(a), "--", color="gray", lw=1)
+    for i, rang in enumerate(("tab:blue", "tab:orange", "tab:green")):
+        ax.plot(P[i:i+2, 0], P[i:i+2, 1], lw=6, color=rang, label=f"{i+1}-zveno")
+    ax.plot(P[:-1, 0], P[:-1, 1], "ko", ms=9); ax.plot(*P[-1], "ro", ms=9, label="ishchi organ")
+    ax.set_title(f"x = {x:.4f} m, y = {y:.4f} m, phi = {np.degrees(phi):.1f} grad")
+    ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_aspect("equal"); ax.legend(loc="lower left")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

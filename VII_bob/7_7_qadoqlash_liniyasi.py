@@ -24,3 +24,18 @@ if __name__ == '__main__':
         m, N = simulyatsiya(k, Ts=Ts); print(f'{k} robot: o\'tkazib yuborilgan {100 * m:.2f} %  ({N} mahsulot)')
     assert simulyatsiya(4, Ts=Ts)[0] < simulyatsiya(2, Ts=Ts)[0]
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Robotlar soniga qarab o'tkazib yuborilgan mahsulotlar."""
+    import matplotlib.pyplot as plt
+    k = np.arange(1, 6); q = [100 * simulyatsiya(i, Ts=Ts)[0] for i in k]
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.bar_label(ax.bar(k, q, color=["tab:green" if i == n else "tab:blue" for i in k]), fmt="%.2f")
+    ax.set_xlabel(f"robotlar soni (yashil - (7.31) bo'yicha {n} ta)"); ax.set_ylabel("o'tkazib yuborilgan, %")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

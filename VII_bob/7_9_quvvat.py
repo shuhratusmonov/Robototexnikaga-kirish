@@ -8,3 +8,20 @@ if __name__ == '__main__':
     birda = I * n[-1]; print('bosqichli: %.0f ming $ (joriy qiymat); birdaniga: %.0f ming $' % (bosq, birda))
     assert n == [3, 3, 4, 4, 5, 6] and bosq < birda
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Talab va o'rnatilgan quvvat."""
+    import matplotlib.pyplot as plt
+    yil = list(range(6))
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.bar(yil, [k * C * 0.85 for k in n], color="tab:blue", alpha=0.5, label="bosqichli quvvat (85 % yuklanish)")
+    for t in yil: ax.text(t, n[t] * C * 0.85 + 0.2, f"{n[t]} katak", ha="center")
+    ax.plot(yil, [D0 * (1 + g) ** t for t in yil], "o-", color="tab:red", label="talab")
+    ax.set_xlabel("yil"); ax.set_ylabel("mln dona/yil"); ax.legend(loc="lower right")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

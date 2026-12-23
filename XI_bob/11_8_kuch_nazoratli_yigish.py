@@ -26,3 +26,18 @@ assert abs(P_A - 0.98889) < 1e-4 and abs(cost_A - 13886) < 2
 assert abs(cost_B - 8958) < 2 and abs(payback - 14.5) < 0.1
 assert abs(s_be - 0.191) < 0.002
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Joylashuv tarqoqligining yillik xarajatga ta'siri."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4.5)); ax.plot(s, (gain + cost_B) / 1000, label="A: faqat holat boshqaruvi")
+    ax.axhline(cost_B / 1000, color="tab:green", label="B: kuch nazorati"); ax.plot(sigma, cost_A / 1000, "ro", label=f"sigma = {sigma} mm")
+    ax.axvline(s_be, color="gray", ls="--"); ax.annotate(f"{s_be:.3f} mm", (s_be, 60), (-52, 0), textcoords="offset points")
+    ax.set_xlabel("joylashuv xatosi sigma, mm"); ax.set_ylabel("xarajat, ming $/yil"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

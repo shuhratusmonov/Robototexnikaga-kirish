@@ -33,3 +33,17 @@ if __name__ == '__main__':
     print(f'tanaffuslarda eko-rejim: {idle:.0f} kVt*soat/yil = {0.10*idle:.1f} $/yil')
     assert idle > dE
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Harakat vaqtining energiya sarfiga ta'siri."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4.5)); ax.plot(list(res), list(res.values()), "o-")
+    for x, y in res.items(): ax.annotate(f"{y:.0f}", (x, y), (5, 6), textcoords="offset points")
+    ax.set_xlabel("harakat vaqti T, s (sikl 4 s)"); ax.set_ylabel("energiya, J/sikl")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

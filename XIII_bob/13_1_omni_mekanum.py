@@ -18,3 +18,17 @@ print("phi = 90 gr da oldinga harakat fazoda:", np.round(qd, 3))
 assert np.allclose(res["aralash"], [-1.4, 13.4, 1.4, 10.6]) and np.allclose(V, [0.2, 0.3, 0.3])
 assert np.allclose(H3 @ [0, 0.3, 0], [-7.5, 3.75, 3.75]) and np.allclose(qd, [0, 0, 0.5])
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """To'rt harakat uchun mekanum g'ildiraklarining tezligi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(8, 4.5)); x = np.arange(4)
+    for i, nom in enumerate(("old chap", "old o'ng", "orqa o'ng", "orqa chap")): ax.bar(x + 0.2 * (i - 1.5), [u[i] for u in res.values()], 0.2, label=nom)
+    ax.axhline(0, color="black", lw=1); ax.set_xticks(x); ax.set_xticklabels(list(res)); ax.set_ylabel("g'ildirak tezligi, rad/s"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

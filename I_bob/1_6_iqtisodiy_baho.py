@@ -41,3 +41,23 @@ if __name__ == '__main__':
     for rr in (0.12, 0.20): print('   stavka', rr, round(npv(I0, cf, rr, N, S)))
     assert abs(npv(I0, cf, irr(I0, cf, N, S), N, S)) < 1e-6
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Jamlangan pul oqimi: oddiy va diskontlangan."""
+    import matplotlib.pyplot as plt
+    yil = np.arange(N + 1)
+    oddiy = -I0 + cf * yil
+    disk = -I0 + np.r_[0, np.cumsum(cf / (1 + r) ** yil[1:])]
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.plot(yil, oddiy / 1000, "o--", color="gray", label="diskontlanmagan")
+    ax.bar(yil, disk / 1000, color=["tab:red" if v < 0 else "tab:green" for v in disk], alpha=0.7, label="diskontlangan (16 %)")
+    ax.axhline(0, color="black", lw=1)
+    ax.set_title("Jamlangan pul oqimi (qoldiq qiymatsiz)")
+    ax.set_xlabel("yil"); ax.set_ylabel("ming $"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

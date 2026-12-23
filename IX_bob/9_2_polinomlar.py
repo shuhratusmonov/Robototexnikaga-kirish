@@ -18,3 +18,19 @@ if __name__ == '__main__':
     print(f'kvintik, t = 0 dagi jerk: {d*sddd:.1f} rad/s^3')
     assert np.isclose(d * sddd, 60 * d / Tq**3)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Kubik va beshinchi darajali vaqt masshtablari (T = 1 s)."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4))
+    for i, nom in enumerate(("s", "s', 1/s", "s'', 1/s²")):
+        ax[i].plot(t[::200], c[::200, i], label="kubik"); ax[i].plot(t[::200], q[::200, i], label="kvintik")
+        ax[i].set_xlabel("vaqt, s"); ax[i].set_ylabel(nom); ax[i].legend()
+    fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

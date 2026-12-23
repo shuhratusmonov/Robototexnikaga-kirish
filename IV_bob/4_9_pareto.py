@@ -13,3 +13,19 @@ if __name__ == '__main__':
     assert nf == 21 and abs(Tf - 245) < 1e-9 and round(ish / nf) == 450
     assert J[0][0].startswith("to'qnashuv") and abs(T - 448.5) < 1e-9
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """To'xtashlarning Pareto diagrammasi."""
+    import matplotlib.pyplot as plt
+    nom = [s for s, _, _ in J]; q = [d for _, _, d in J]; jam = [100 * sum(q[:i + 1]) / T for i in range(len(q))]
+    fig, ax = plt.subplots(figsize=(9, 5)); ax.bar(range(len(q)), q, color="tab:blue"); ax.set_ylabel("to'xtash, min")
+    ax.set_xticks(range(len(q))); ax.set_xticklabels(nom, rotation=30, ha="right", fontsize=8)
+    ax2 = ax.twinx(); ax2.plot(range(len(q)), jam, "o-", color="tab:red"); ax2.axhline(80, color="gray", ls="--", lw=1)
+    ax2.set_ylim(0, 105); ax2.set_ylabel("jamlangan ulush, %"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

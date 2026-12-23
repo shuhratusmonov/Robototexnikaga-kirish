@@ -21,3 +21,17 @@ for v in (0.5, 1.0, 1.5, 2.0):
 assert abs(S - 102_000) < 1e-6 and abs(pb - 2.745) < 1e-3 and abs(npv - 216_578) < 1
 assert abs(field(1.5) - 1.656) < 1e-3
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Jamlangan diskontlangan pul oqimi va himoya maydoni uzunligi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5)); t = np.arange(Y + 1); q = (-I + np.r_[0, np.cumsum(S / (1 + i) ** t[1:])]) / 1000
+    ax1.bar(t, q, color=["tab:red" if k < 0 else "tab:green" for k in q]); ax1.axhline(0, color="black", lw=1); ax1.set_xlabel("yil"); ax1.set_ylabel("ming $"); ax1.set_title(f"NPV = {npv / 1000:.0f} ming $")
+    x = np.linspace(0, 2, 100); ax2.plot(x, field(x)); ax2.plot([0.5, 1, 1.5, 2], [field(k) for k in (0.5, 1, 1.5, 2)], "ko"); ax2.set_xlabel("robot tezligi, m/s"); ax2.set_ylabel("himoya maydoni uzunligi, m")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

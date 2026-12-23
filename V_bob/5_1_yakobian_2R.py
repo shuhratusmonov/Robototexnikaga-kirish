@@ -43,14 +43,14 @@ if __name__ == '__main__':
         t = rng.uniform(-np.pi, np.pi, 2)
         assert np.allclose(jacobian_2R(*t), jacobian_numeric(*t), atol=1e-6)
     try:
-        import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+        import matplotlib.pyplot as plt
         a = np.linspace(0, 2*np.pi, 200); circ = np.vstack([np.cos(a), np.sin(a)])
         fig, ax = plt.subplots(figsize=(5, 5))
         for t2 in (90, 45, 15):
             E = jacobian_2R(0, np.radians(t2)) @ circ
             ax.plot(*E, label=f'theta2 = {t2} grad')
         ax.set_aspect('equal'); ax.legend(); ax.set_xlabel('vx, m/s'); ax.set_ylabel('vy, m/s')
-        fig.savefig('5_1_tezlik_ellipslari.png', dpi=150)
+        fig.savefig('5_1_tezlik_ellipslari.png', dpi=150); plt.show()
     except ImportError:
         pass
     print("barcha sinovlar o'tdi")

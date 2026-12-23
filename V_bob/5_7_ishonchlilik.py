@@ -24,3 +24,21 @@ if __name__ == '__main__':
     P_mex = 1.1; eta = 0.72; P_kut = 0.35; ulush = 0.65                                      # kVt
     E = 4000 * (ulush * P_mex / eta + (1 - ulush) * P_kut); print('yillik energiya %.0f kVt*soat' % E)
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Reduktor resursi va smenada buzilmaslik ehtimolligi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    k = np.linspace(0.7, 1.4, 100); ax1.plot(100 * k, L * k ** (-10 / 3) / 1000)
+    ax1.plot([100, 120], [L / 1000, L2 / 1000], "ro"); ax1.set_xlabel("moment, nominalga nisbatan %"); ax1.set_ylabel("resurs, ming soat")
+    t = np.linspace(0, 1000, 200)
+    for nom, m in list(MTBF.items()) + [("butun katak", MTBF_s)]:
+        ax2.plot(t, np.exp(-t / m), color="black" if nom == "butun katak" else None, lw=3 if nom == "butun katak" else 1.2, label=nom)
+    ax2.set_xlabel("ish vaqti, soat"); ax2.set_ylabel("buzilmaslik ehtimolligi"); ax2.legend(fontsize=8)
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

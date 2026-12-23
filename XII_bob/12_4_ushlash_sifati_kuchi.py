@@ -20,3 +20,19 @@ assert abs(Q[(0.3, 0.0)] - 0.1988) < 1e-3 and Q[(0.3, 0.02)] == 0.0
 assert Q[(0.5, 0.0)] > Q[(0.5, 0.01)] > Q[(0.5, 0.02)] > 0
 assert abs(N - 98.7) < 0.1 and abs(F1 - 75.4) < 0.1 and n_cups == 2
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Ushlash sifatining barmoqlar siljishiga bog'liqligi."""
+    import matplotlib.pyplot as plt
+    e = np.linspace(0, 0.03, 61); fig, ax = plt.subplots(figsize=(7, 4.5))
+    for mu, c in ((0.3, "tab:blue"), (0.5, "tab:orange")):
+        ax.plot(1000 * e, [epsilon_quality([((a, i), (-1, 0)), ((-a, -i), (1, 0))], mu, L=a) for i in e], color=c, label=f"mu = {mu}")
+        ax.plot([0, 10, 20], [Q[(mu, i)] for i in (0.0, 0.01, 0.02)], "o", color=c)
+    ax.set_xlabel("siljish e, mm"); ax.set_ylabel("epsilon ko'rsatkichi"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

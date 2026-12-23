@@ -17,3 +17,19 @@ assert best == 'LSL' and abs(P['LSL'][0] - 5.176) < 1e-3
 for t, (L, segs) in P.items():
     qe, _ = follow_csc(start, t, segs, rho); assert np.allclose(qe[:2], goal[:2], atol=1e-3) and abs(wrap(qe[2] - goal[2])) < 1e-6
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """CSC turidagi to'rtta Dubins yo'li."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 6))
+    for t, (L, segs) in sorted(P.items(), key=lambda kv: kv[1][0]):
+        y = np.array(follow_csc(start, t, segs, rho)[1]); ax.plot(y[:, 0], y[:, 1], lw=3.5 if t == best else 1.3, label=f"{t}: {L:.2f} m")
+    for q in (start, goal): ax.quiver(q[0], q[1], np.cos(q[2]), np.sin(q[2]), scale=12, width=0.008, zorder=5)
+    ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

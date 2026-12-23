@@ -32,3 +32,21 @@ S2 = max(1.600 * T_sys + D_DS, 0.500) if S1 > 0.500 else S1
 print(f"S = {S1*1000:.0f} mm -> {S2*1000:.0f} mm")
 assert np.isclose(S2, 0.640)
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Robotning fazodagi sxematik holati."""
+    import matplotlib.pyplot as plt
+    Q = np.array([[0, 0, 0], P["yelka"], P["tirsak"], P["bilak"], fk_space(M, S, th)[:3, 3]])
+    fig = plt.figure(figsize=(6.5, 6)); ax = fig.add_subplot(projection="3d")
+    ax.plot(*Q.T, "o-", color="tab:blue", lw=5, mfc="black", mec="black")
+    ax.plot(Q[:, 0], Q[:, 1], 0*Q[:, 2], color="lightgray", lw=3)
+    for q, nom in zip(Q, ("asos", "yelka", "tirsak", "bilak", "TCP")): ax.text(*(q + [0.02, 0.02, 0.02]), nom)
+    ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m")
+    ax.set_xlim(0, 0.6); ax.set_ylim(-0.1, 0.5); ax.set_zlim(0, 0.6)
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

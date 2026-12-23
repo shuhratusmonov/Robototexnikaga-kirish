@@ -15,3 +15,18 @@ if __name__ == '__main__':
         g = np.linspace(-0.4, 0.4, 81); n = sum(tekshir(np.array([x, y, z]), np.eye(3))[1] for x in g for y in g)
         print(f'z={z:.2f} m: kesim yuzasi ~ {n * (g[1]-g[0])**2:.3f} m^2')
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Platformaning berilgan holati."""
+    import matplotlib.pyplot as plt
+    Q = np.array([p + R @ b for b in BS]); fig = plt.figure(figsize=(6.5, 6)); ax = fig.add_subplot(projection="3d")
+    for X, c in ((AS, "black"), (Q, "tab:orange")): Y = np.vstack([X, X[:1]]); ax.plot(*Y.T, color=c, lw=3)
+    for a, q, uz in zip(AS, Q, rho): ax.plot(*np.array([a, q]).T, "o-", color="tab:blue", lw=3); ax.text(*((a + q) / 2), f"{uz:.3f}", fontsize=8)
+    ax.set_title("tayanch uzunliklari, m"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -24,3 +24,23 @@ if __name__ == '__main__':
     assert all(edge_free(a, b, OBS, 0.005) for a, b in zip(o[:-1], o[1:]))
     assert smooth_metric(o) < smooth_metric(S) / 2 and clearance(o[5:-5], OBS).min() > clearance(S[5:-5], OBS).min()
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Potensial maydondagi harakat va yo'lni silliqlash bosqichlari."""
+    import matplotlib.pyplot as plt
+    from plan import cspace_grid
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.2)); u = [(0.55, 0.15, 0.1), (0.55, -0.15, 0.1), (0.7, 0, 0.08)]
+    for c in u: ax1.add_patch(plt.Circle(c[:2], c[2], color="tab:red", alpha=0.6))
+    Y = potential_path([0, 0.3], g, u); ax1.plot(Y[:, 0], Y[:, 1], color="tab:blue"); ax1.plot(*Y[-1], "kx", ms=10, mew=3, label="mahalliy minimumda to'xtadi"); ax1.plot(*g, "r*", ms=13, label="maqsad")
+    ax1.set_xlim(-0.1, 1.1); ax1.set_ylim(-0.5, 0.5); ax1.set_aspect("equal"); ax1.legend(loc="lower left"); ax1.set_title("potensial maydon, U-simon to'siq"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m")
+    th, occ = cspace_grid(OBS, 181, False); ax2.contourf(np.degrees(th), np.degrees(th), occ.T, levels=[0.5, 1.5], colors=["tab:red"], alpha=0.5)
+    for y, nom, c in ((p, "RRT", "gray"), (s, "qisqartirilgan", "tab:orange"), (o, "optimallashtirilgan", "tab:blue")):
+        y = np.degrees(np.array(y)); ax2.plot(y[:, 0], y[:, 1], color=c, lw=2, label=nom)
+    ax2.set_aspect("equal"); ax2.legend(loc="lower right"); ax2.set_title("yo'lni silliqlash"); ax2.set_xlabel("theta1, grad"); ax2.set_ylabel("theta2, grad")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

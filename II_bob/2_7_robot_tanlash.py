@@ -28,3 +28,20 @@ if __name__ == '__main__':
     S = N @ w; print('vaznli ball', S.round(3))                 # (2.17)
     C = topsis(X, w, BEN); print('TOPSIS', C.round(3))
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Mezonlar vaznlari va robotlar ballari."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    ax1.barh(KRIT[::-1], w[::-1], color="tab:blue"); ax1.set_title("AHP vaznlari"); ax1.set_xlabel("vazn")
+    k = np.arange(len(S))
+    for d, v, nom in ((-0.2, S, "vaznli ball"), (0.2, C, "TOPSIS")):
+        ax2.bar_label(ax2.bar(k + d, v, 0.4, label=nom), fmt="%.3f", fontsize=8)
+    ax2.set_xticks(k); ax2.set_xticklabels([f"{i}-robot" for i in k + 1]); ax2.set_ylim(0, 1.15); ax2.set_title("muqobillar"); ax2.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -22,3 +22,18 @@ print(f"bir zaryadda {t_run:.1f} soat; yiliga {cyc:.0f} sikl, 3000 siklli LFP ba
 assert abs(t_run - 4.0) < 1e-12 and abs(res["oddiy zaryad 1 kVt"][0] - 0.6923) < 1e-4
 assert [v[1] for v in res.values()] == [7, 5, 5] and abs(3000 / cyc - 2.30) < 0.01
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Zaryadlash quvvatining mavjudlik va park hajmiga ta'siri."""
+    import matplotlib.pyplot as plt
+    q = np.linspace(0.3, 6, 300); fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    ax1.plot(q, A_charge(q), label="zaryadlash"); ax1.axhline(A_swap(5.0), color="tab:green", ls="--", label="batareya almashtirish 5 min"); ax1.plot([1, 3], [A_charge(1.0), A_charge(3.0)], "ko")
+    ax1.set_ylabel("mavjudlik A"); ax1.legend(); ax2.plot(q, [fleet(A_charge(i)) for i in q], drawstyle="steps-mid"); ax2.set_ylabel("robotlar soni")
+    for ax in (ax1, ax2): ax.set_xlabel("zaryadlash quvvati, kVt")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

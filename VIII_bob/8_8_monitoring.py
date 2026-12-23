@@ -34,3 +34,20 @@ if __name__ == '__main__':
     print('soxta signallar (200 ming qaror): to\'g\'ri model', np.sum(abs(r) > 7.5), ', 6 N*m siljish bilan', np.sum(abs(r + 6) > 7.5))
     assert np.sum(abs(r + 6) > 7.5) > 1000
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Yukni aniqlash va to'qnashuvni sezish chegarasini tanlash."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    a = np.linspace(-70, 160, 200); ax1.plot(a, pi[0] * g * np.cos(np.radians(a)) + pi[1], label="aniqlangan model")
+    ax1.plot(np.degrees(ANG), TAU, "ro", label="o'lchovlar"); ax1.set_xlabel("burchak, grad"); ax1.set_ylabel("moment, N·m"); ax1.legend()
+    k = np.linspace(3.5, 7, 200); soxta = np.array([cost(i)[1] * 15 for i in k]); jami = np.array([cost(i)[0] for i in k])
+    ax2.semilogy(k, jami, color="black", lw=2.5, label="jami"); ax2.semilogy(k, soxta, "--", label="soxta to'xtashlar"); ax2.semilogy(k, jami - soxta, "--", label="sezilmagan to'qnashuvlar")
+    ax2.plot(kbest, cost(kbest)[0], "ro", label=f"eng yaxshi k = {kbest:.2f}"); ax2.set_ylim(1, 1e4); ax2.set_xlabel("chegara k (sigma birligida)"); ax2.set_ylabel("xarajat, $/yil"); ax2.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -15,3 +15,22 @@ if __name__ == '__main__':
         assert np.allclose(rpr_ik(s), rho, atol=1e-9)
     assert len(S) >= 2
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Bir xil tayanch uzunliklariga mos yig'ilish rejimlari."""
+    import matplotlib.pyplot as plt
+    from parallel import A3, B3, rot2
+    fig, ax = plt.subplots(1, len(S), figsize=(4 * len(S), 4.2), sharex=True, sharey=True)
+    for ax_i, s in zip(np.atleast_1d(ax), S):
+        P = np.array([s[:2] + rot2(s[2]) @ b for b in B3])
+        ax_i.fill(P[:, 0], P[:, 1], color="tab:orange", alpha=0.6)
+        for a, p in zip(A3, P): ax_i.plot([a[0], p[0]], [a[1], p[1]], "o-", color="tab:blue", lw=3)
+        ax_i.plot(A3[:, 0], A3[:, 1], "ks"); ax_i.set_aspect("equal"); ax_i.set_title(f"phi = {np.degrees(s[2]):.1f} grad"); ax_i.set_xlabel("x, m")
+    np.atleast_1d(ax)[0].set_ylabel("y, m")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

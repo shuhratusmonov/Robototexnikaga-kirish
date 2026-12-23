@@ -25,3 +25,18 @@ print(f"HM+I uchun Cpk >= 1,33 bo'ladigan eng kichik kutish vaqti: {ok:.2f} s")
 assert np.all(cpk["PD+g"] < 0) and np.all(cpk["HM"] < 0)
 assert abs(ok - 0.40) < 1e-9 and cpk["HM+I"][-1] > 5
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Kutish vaqtining jarayon qobiliyatiga ta'siri."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for name in cpk: ax.plot(TC, cpk[name], "o-", label=name)
+    ax.axhline(1.33, color="tab:red", ls="--", label="talab Cpk = 1,33"); ax.axvline(ok, color="gray", ls=":")
+    ax.set_xlabel("harakatdan keyingi kutish vaqti, s"); ax.set_ylabel("Cpk"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

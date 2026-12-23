@@ -38,3 +38,17 @@ if __name__ == '__main__':
     assert out[('RRT', True, False)] < out[('RRT-Connect', False, False)]   # silliqlash > algoritm tanlash
     assert abs(a - 7.36) < 0.01 and abs(b - 6.09) < 0.01
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Rejalashtirish usuli, qisqartirish va parallel ishlashning siklga ta'siri."""
+    import matplotlib.pyplot as plt
+    nom = [f"{a}\n{'qisqartirilgan' if s else 'xom yo‘l'}, {'parallel' if p else 'ketma-ket'}" for a, s, p in out]; q = list(out.values())
+    fig, ax = plt.subplots(figsize=(8.5, 5)); ax.bar_label(ax.barh(nom, q, color=["tab:green" if i == min(q) else "tab:blue" for i in q]), fmt="%.2f", padding=3)
+    ax.invert_yaxis(); ax.set_xlim(5, 7.7); ax.set_xlabel("sikl vaqti, s (o'q 5 s dan boshlanadi)"); ax.tick_params(axis="y", labelsize=8); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

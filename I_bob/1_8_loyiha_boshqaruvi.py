@@ -19,3 +19,23 @@ if __name__ == '__main__':
     print("jami EMV", round(sum(e for _, e in emv))); assert round(sum(e for _, e in emv)) == 20000
     assert T == 28 and kr == ['A', 'B', 'C', 'F', 'G', 'H'] and zax['D'] == 1 and zax['E'] == 1
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Loyiha ishlarining Gant diagrammasi."""
+    import matplotlib.pyplot as plt
+    bosh = {}
+    for j, (t, oldin) in ISH.items(): bosh[j] = max([bosh[i] + ISH[i][0] for i in oldin], default=0)
+    fig, ax = plt.subplots(figsize=(8, 4))
+    for i, (j, (t, _)) in enumerate(ISH.items()):
+        ax.barh(i, t, left=bosh[j], color="tab:red" if zax[j] == 0 else "tab:blue")
+        if zax[j]: ax.barh(i, zax[j], left=bosh[j] + t, color="none", edgecolor="gray", hatch="///")
+        ax.text(bosh[j] + t / 2, i, f"{t}", color="white", ha="center", va="center")
+    ax.set_yticks(range(len(ISH))); ax.set_yticklabels(list(ISH)); ax.invert_yaxis()
+    ax.set_title("qizil - kritik yo'l, ko'k - zaxirali ishlar, shtrix - zaxira"); ax.set_xlabel("hafta"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

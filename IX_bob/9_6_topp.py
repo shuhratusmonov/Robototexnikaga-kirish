@@ -43,3 +43,20 @@ if __name__ == '__main__':
     print(f'tezlik chegarasisiz: T = {T2:.3f} s, eng katta s\' = {np.sqrt(x2.max()):.2f} 1/s')
     t = timing(s, x); assert np.isclose(t[-1], T)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Vaqt bo'yicha optimal harakat: tezlik profili va bo'g'im momentlari."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    ax1.plot(s, np.sqrt(x), label=f"optimal, T = {T:.3f} s"); ax1.plot(s2, np.sqrt(x2), "--", label=f"tezlik chegarasisiz, T = {T2:.3f} s")
+    ax1.set_xlabel("yo'l parametri s"); ax1.set_ylabel("s', 1/s"); ax1.legend(loc="lower center")
+    for i in range(2): ax2.plot(t[:-1], 100 * tau[:, i] / TMAX[i], label=f"{i + 1}-bo'g'im")
+    for y in (-100, 100): ax2.axhline(y, color="tab:red", ls="--", lw=1)
+    ax2.set_xlabel("vaqt, s"); ax2.set_ylabel("moment, chegaraga nisbatan %"); ax2.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

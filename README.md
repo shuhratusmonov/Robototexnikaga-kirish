@@ -19,14 +19,14 @@
 | `XIII_bob/` | XIII bob. G'ildirakli mobil robotlar (`mobile.py` moduli: omni/mekanum kinematika, differensial robot va avtomobil, Li qavsi, Dubins yo'llari, Kanayama kuzatish, odometriya, mobil manipulyator) |
 | `colab/` | Interaktiv Colab daftarlari (har bobga 2 ta, slayderli simulyatsiya) |
 
-Ishga tushirish: Python 3.9+ va NumPy kerak, III bob uchun SciPy ham; I, V va VI boblarda rasmlar uchun ixtiyoriy Matplotlib (`pip install numpy scipy`; ixtiyoriy: `modern_robotics`).
+Ishga tushirish: Python 3.9+ va NumPy kerak, III bob uchun SciPy ham; rasmlar uchun ixtiyoriy Matplotlib (`pip install numpy scipy matplotlib`; ixtiyoriy: `modern_robotics`).
 
 ```
 cd IV_bob
 python 4_1_tekis_3R.py
 ```
 
-Har bir dastur oxirida `barcha sinovlar o'tdi` deb chiqaradi.
+Har bir dastur natijalardan keyin `barcha sinovlar o'tdi` deb chiqaradi. 117 dasturning 96 tasi natijani rasmda ham ko'rsatadi (ko'pchiligida `chizma()` funksiyasi). Rasm oynasi yopilgach dastur tugaydi. Matplotlib o'rnatilmagan bo'lsa, dastur rasmsiz ishlayveradi.
 
 Har bir bobdagi `n_7`…`n_9` fayllar sanoat menejmenti paragraflariga tegishli (iqtisodiy baho, OEE, FMEA, LCC, joylashuv, quvvat va h.k.).
 

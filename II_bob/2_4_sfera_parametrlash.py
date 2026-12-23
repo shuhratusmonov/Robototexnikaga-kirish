@@ -17,3 +17,20 @@ p = np.array([np.cos(lam)*np.cos(psi), np.cos(lam)*np.sin(psi), np.sin(lam)])
 assert np.isclose(p @ p, 1.0)
 assert np.isclose(pan_rate(0.5, lam_max), 3.0)
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Qutbga yaqinlashganda burilish o'qi tezligining o'sishi."""
+    import matplotlib.pyplot as plt
+    lam = np.linspace(0, 89, 500)
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.plot(lam, pan_rate(0.5, lam), label="kerakli tezlik")
+    ax.axhline(3.0, color="tab:red", ls="--", label="yuritma chegarasi 3 rad/s")
+    ax.plot(lam_max, 3.0, "ro"); ax.annotate(f"{lam_max:.1f} grad", (lam_max, 3.0), (-60, 8), textcoords="offset points")
+    ax.set_ylim(0, 12); ax.set_xlabel("lambda, grad"); ax.set_ylabel("psi_dot, rad/s"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

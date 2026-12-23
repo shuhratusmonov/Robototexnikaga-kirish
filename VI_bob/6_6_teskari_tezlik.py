@@ -47,3 +47,20 @@ if __name__ == '__main__':
         qq, _ = solve_loop(t1, qq); mus.append(np.degrees(qq[1] - qq[0]))
     print('uzatish burchagi oralig\'i:', round(min(mus), 1), '...', round(max(mus), 1))
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """To'rt zvenoli mexanizm va uzatish burchagining o'zgarishi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5)); t1 = np.radians(60)
+    A = a * np.array([np.cos(t1), np.sin(t1)]); B = A + b * np.array([np.cos(q[0]), np.sin(q[0])])
+    for P, Q, rang, nom in (([0, 0], A, "tab:blue", "krivoship"), (A, B, "tab:orange", "shatun"), ([g, 0], B, "tab:green", "koromislo")):
+        ax1.plot([P[0], Q[0]], [P[1], Q[1]], "o-", color=rang, lw=5, mfc="white", label=nom)
+    ax1.plot([0, g], [0, 0], "k", lw=2); ax1.set_aspect("equal"); ax1.legend(); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m"); ax1.set_title("krivoship burchagi 60 grad")
+    ax2.plot(np.arange(60, 420, 2), mus); ax2.set_xlabel("krivoship burchagi, grad"); ax2.set_ylabel("uzatish burchagi, grad")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

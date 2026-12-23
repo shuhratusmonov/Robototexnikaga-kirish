@@ -28,3 +28,22 @@ if __name__ == '__main__':
         dt = 1e-6; Md = (lagrange_2r(th + dth * dt, dth)[0] - lagrange_2r(th - dth * dt, dth)[0]) / (2 * dt)
         S = Md - 2 * C; assert np.allclose(S, -S.T, atol=1e-6)          # (8.12)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Massa matritsasining tirsak burchagiga va gravitatsiya momentlarining yelka burchagiga bog'liqligi."""
+    import matplotlib.pyplot as plt
+    q = np.linspace(-180, 180, 181)
+    M = np.array([lagrange_2r(np.radians([0, a]), [0, 0])[0] for a in q])
+    g = np.array([lagrange_2r(np.radians([a, 0]), [0, 0])[2] for a in q])
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    for i, j, nom in ((0, 0, "m11"), (0, 1, "m12"), (1, 1, "m22")): ax1.plot(q, M[:, i, j], label=nom)
+    ax1.set_xlabel("theta2, grad"); ax1.set_ylabel("massa matritsasi elementlari, kg·m²"); ax1.legend()
+    for i in range(2): ax2.plot(q, g[:, i], label=f"g{i + 1}")
+    ax2.set_xlabel("theta1, grad (theta2 = 0)"); ax2.set_ylabel("gravitatsiya momenti, N·m"); ax2.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -20,3 +20,20 @@ if __name__ == '__main__':
     print('yillik tejam', tejam, ' qoplanish', round(I / (tejam - C), 2), 'yil')
     print('zararsizlik nuqtasi n* =', round((I / 3 + C) / ((t_teach - t_olp) * c_h), 2), 'yangi dastur/yil (3 yilda qoplash)')  # (4.26)
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Siklning vaqt diagrammasi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(9, 4)); t = 0
+    for i, (nom, d, v, a, w) in enumerate(HARAKAT):
+        q = (t_move(d, v, a) if d > 0 else 0) + w
+        ax.barh(i, q, left=t, color="tab:blue" if d > 0 else "tab:orange"); ax.text(t + q + 0.05, i, f"{q:.2f} s", va="center", fontsize=8); t += q
+    ax.set_yticks(range(len(HARAKAT))); ax.set_yticklabels([h[0] for h in HARAKAT]); ax.invert_yaxis(); ax.set_xlim(0, t + 0.6)
+    ax.set_title(f"sikl vaqti {t:.2f} s (ko'k - harakat, sariq - ushlash va qo'yish)"); ax.set_xlabel("vaqt, s"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

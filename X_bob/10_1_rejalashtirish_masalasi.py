@@ -18,3 +18,28 @@ if __name__ == '__main__':
               f"ochilgan tugunlar {ne}, uzunlik {L:.3f} rad")
     assert res == {31: False, 91: False, 181: False, 361: True}
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Topilgan yo'l ishchi fazoda va konfiguratsiyalar fazosida."""
+    import matplotlib.pyplot as plt
+    from plan import links
+    th, occ = cspace_grid(OBS, 361, True)
+    i0, i1 = (tuple(np.argmin(abs(th[:, None] - q), 0)) for q in (Q0, Q1))
+    P = th[np.array(astar(occ, i0, i1)[0])]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(12, 5.5))
+    o, e, u = links(P[np.linspace(0, len(P) - 1, 9).astype(int)])
+    for c in OBS: ax1.add_patch(plt.Circle(c[:2], c[2], color="tab:red", alpha=0.6))
+    for i in range(len(e)): ax1.plot([0, e[i, 0], u[i, 0]], [0, e[i, 1], u[i, 1]], "o-", lw=4, ms=4, color=plt.cm.viridis(i / 9), alpha=0.7)
+    ax1.set_aspect("equal"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m"); ax1.set_title("ishchi fazo: robotning ketma-ket holatlari")
+
+    ax2.contourf(np.degrees(th), np.degrees(th), occ.T, levels=[0.5, 1.5], colors=["tab:red"], alpha=0.5)
+    ax2.plot(*np.degrees(Q0), "go"); ax2.plot(*np.degrees(Q1), "b^"); ax2.set_aspect("equal")
+    ax2.set_xlabel("theta1, grad"); ax2.set_ylabel("theta2, grad"); ax2.set_title("C-fazo (qizil - to'siqlar)")
+    ax2.plot(np.degrees(P[:, 0]), np.degrees(P[:, 1]), color="black", lw=2)
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

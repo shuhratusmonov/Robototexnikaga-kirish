@@ -31,3 +31,21 @@ if __name__ == '__main__':
     assert np.allclose(ps, [0.3536, 0.3536, 0.3], atol=1e-4) and np.allclose(pd, [0.25, 0.25, 0.3])
     assert np.allclose(screw_path(Xs, Xe, 1.0), Xe, atol=1e-9) and np.allclose(decoupled_path(Xs, Xe, 1.0), Xe, atol=1e-9)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Ikki xil to'g'ri chiziq: ishchi fazoda va bo'g'imlar fazosida."""
+    import matplotlib.pyplot as plt
+    qa, qb = np.degrees(ik2r(*A)), np.degrees(ik2r(*B)); G = np.degrees(Q)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.8))
+    ax1.plot(P[:, 0], P[:, 1], color="tab:orange", label="bo'g'im fazosidagi chiziq"); ax1.plot([A[0], B[0]], [A[1], B[1]], color="tab:blue", label="dekart fazosidagi chiziq")
+    for p, nom in ((A, "A"), (B, "B")): ax1.plot(*p, "ko"); ax1.annotate(nom, p, (7, 5), textcoords="offset points")
+    ax1.plot(0, 0, "ks"); ax1.set_aspect("equal"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m"); ax1.set_title("ishchi fazo"); ax1.legend(loc="lower left")
+    ax2.plot([qa[0], qb[0]], [qa[1], qb[1]], color="tab:orange"); ax2.plot(G[:, 0], G[:, 1], color="tab:blue"); ax2.plot(*np.c_[qa, qb], "ko")
+    ax2.set_xlabel("theta1, grad"); ax2.set_ylabel("theta2, grad"); ax2.set_title("bo'g'imlar fazosi")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

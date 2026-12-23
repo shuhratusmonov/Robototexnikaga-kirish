@@ -18,3 +18,17 @@ for vv in (1.5, min(v.values())):
 assert abs(v["qo'l (kaft)"] - 1.340) < 2e-3 and abs(v["ko'krak"] - 0.485) < 1e-3
 assert abs(v["yelka (tirsak)"] - 1.072) < 2e-3
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Tana qismlari bo'yicha ruxsat etilgan tezlik."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4.5)); eng = min(v.values())
+    ax.bar_label(ax.bar(list(v), list(v.values()), color=["tab:red" if i == eng else "tab:blue" for i in v.values()]), fmt="%.2f")
+    ax.set_ylabel("ruxsat etilgan tezlik, m/s"); ax.set_title("qizil - butun katak uchun hal qiluvchi chegara")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

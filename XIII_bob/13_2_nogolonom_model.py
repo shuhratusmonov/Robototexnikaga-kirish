@@ -18,3 +18,19 @@ print(f"avtomobil: R_min = {Rmin:.2f} m, 1 m/s da omega = {w:.3f} rad/s")
 assert abs(R - 1.25) < 1e-12 and np.allclose(q5, [3.0, 1.25 * np.sin(3), 1.25 * (1 - np.cos(3))], atol=1e-9)
 assert abs(Rmin - 3.856) < 1e-3
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Turli g'ildirak tezliklarida differensial robotning yo'li."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6.5, 5.5)); t = np.linspace(0, 5, 26)
+    for a, b in ((uL, uR), (9.0, 11.0), (10.0, 10.0)):
+        q = np.array([[0, 0, 0]] + [integrate(lambda q: diff_drive(q, a, b, r, d), [0, 0, 0], i) for i in t[1:]])
+        ax.plot(q[:, 1], q[:, 2], label=f"uL = {a:.0f}, uR = {b:.0f} rad/s"); ax.quiver(q[::5, 1], q[::5, 2], np.cos(q[::5, 0]), np.sin(q[::5, 0]), color="gray", scale=22, width=0.005)
+    ax.plot(0, 0, "go"); ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_ylim(-0.2, 3.6); ax.set_title("5 s davomidagi harakat"); ax.legend(loc="upper left")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

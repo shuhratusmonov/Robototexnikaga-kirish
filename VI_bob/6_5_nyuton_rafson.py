@@ -46,11 +46,11 @@ if __name__ == '__main__':
         res['NR'][0] += ok1; res['DLS'][0] += ok2
     print('1000 nishondan muvaffaqiyat: NR =', res['NR'][0], ' DLS =', res['DLS'][0])
     try:
-        import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+        import matplotlib.pyplot as plt
         fig, ax = plt.subplots()
         for th0 in ([0, 30], [90, -30], [0, 1]):
             _, h = nr_2R(xd, th0); ax.semilogy([x[0] for x in h], [max(x[2], 1e-16) for x in h], 'o-', label=str(th0))
-        ax.legend(); ax.set_xlabel('k'); ax.set_ylabel('xatolik, m'); fig.savefig('6_5_yaqinlashish.png', dpi=150)
+        ax.legend(); ax.set_xlabel('k'); ax.set_ylabel('xatolik, m'); fig.savefig('6_5_yaqinlashish.png', dpi=150); plt.show()
     except ImportError:
         pass
     print("barcha sinovlar o'tdi")

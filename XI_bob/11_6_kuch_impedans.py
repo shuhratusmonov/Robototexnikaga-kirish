@@ -20,3 +20,17 @@ assert abs(res["impedans"][1] - F_imp) < 0.01 and res["impedans"][0] < 50
 assert abs(res["kuch (PI)"][1] - 20.0) < 0.01 and res["kuch (PI)"][0] < 32
 assert abs(res["admittans"][1] - F_imp) < 0.05
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """To'rt boshqaruv usulidagi kontakt kuchi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7.5, 4.8))
+    for name, o in runs.items(): ax.semilogy(o[::50, 0], np.maximum(o[::50, 2], 0.1), label=f"{name}: eng katta {o[:, 2].max():.0f} N")
+    ax.set_ylim(1, 2000); ax.set_xlabel("vaqt, s"); ax.set_ylabel("kontakt kuchi, N (logarifmik)"); ax.legend(loc="upper right", fontsize=8)
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

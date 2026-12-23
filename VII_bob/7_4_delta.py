@@ -15,3 +15,18 @@ if __name__ == '__main__':
         Q = np.array([-0.1525 + 0.305 * s, 0.25, -0.80 + 0.025 * np.sin(np.pi * s)])
         print(f's={s:.1f}', np.degrees(delta_ik(Q)).round(2))
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """25-305-25 mm siklida yelka burchaklari."""
+    import matplotlib.pyplot as plt
+    s = np.linspace(0, 1, 101); q = np.degrees([delta_ik([-0.1525 + 0.305 * x, 0.25, -0.80 + 0.025 * np.sin(np.pi * x)]) for x in s])
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for i in range(3): ax.plot(s, q[:, i], label=f"{i + 1}-yelka")
+    ax.set_xlabel("yo'l parametri s"); ax.set_ylabel("burchak, grad"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

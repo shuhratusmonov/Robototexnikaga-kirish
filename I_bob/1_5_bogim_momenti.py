@@ -21,3 +21,21 @@ print(f"I = {I:.2f} kg*m^2, dvigatel momenti = {tau/(100*0.85):.3f} N*m")
 assert np.isclose(arm_torque(np.pi/2, 0, 4.0, 2.0, 0.6)[0], 0.0)
 assert np.isclose(arm_torque(0, 1.0, 3.0, 0.0, 1.0)[1], 1.0)
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Bo'g'im momentining burchakka bog'liqligi."""
+    import matplotlib.pyplot as plt
+    th = np.linspace(-90, 90, 181)
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    for th_dd in (0, 5):
+        ax.plot(th, arm_torque(np.radians(th), th_dd, 4.0, 2.0, 0.60)[0], label=f"tezlanish {th_dd} rad/s²")
+    for th_deg, th_dd in [(0, 0), (60, 0), (0, 5)]:
+        ax.plot(th_deg, arm_torque(np.radians(th_deg), th_dd, 4.0, 2.0, 0.60)[0], "ro")
+    ax.set_xlabel("theta, grad (0 - gorizontal)"); ax.set_ylabel("moment, N·m"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

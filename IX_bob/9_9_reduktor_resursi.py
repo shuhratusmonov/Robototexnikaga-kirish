@@ -43,3 +43,19 @@ if __name__ == '__main__':
     assert out['kvintik'][1] < 0.2 * min(out['kubik'][1], out['trapetsiya'][1])
     assert np.isclose(out['kvintik'][0], 20361, rtol=0.01)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Uch profil: tezlik, reduktor resursi va qoldiq tebranish."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 3, figsize=(13, 4)); t = np.linspace(0, 0.6, 301); nom = list(out)
+    for n in nom: ax[0].plot(t, [prof(n, 0.6, i)[1] for i in t], label=n)
+    ax[0].set_xlabel("vaqt, s"); ax[0].set_ylabel("s', 1/s"); ax[0].legend(fontsize=8)
+    ax[1].bar_label(ax[1].bar(nom, [out[n][0] / 1000 for n in nom], color=["C0", "C1", "C2"]), fmt="%.1f"); ax[1].set_ylabel("resurs, ming soat")
+    ax[2].bar_label(ax[2].bar(nom, [900 * out[n][1] for n in nom], color=["C0", "C1", "C2"]), fmt="%.2f"); ax[2].set_ylabel("qoldiq tebranish, mm"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

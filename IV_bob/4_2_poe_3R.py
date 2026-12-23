@@ -30,3 +30,24 @@ try:
 except ImportError:
     pass
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Nol holat va bo'g'imlar burilgandan keyingi holat."""
+    import matplotlib.pyplot as plt
+    def nuqtalar(q):
+        """Bo'g'im markazlari va ishchi organ: har biri o'zidan oldingi eksponensiallar bilan ko'chadi."""
+        T = np.eye(4); P = []
+        for Si, qi, x0 in zip(S, q, (0, L1, L1 + L2)):
+            P.append((T @ [x0, 0, 0, 1])[:2]); T = T @ exp6(Si, qi)
+        return np.array(P + [(T @ M)[:2, 3]])
+    fig, ax = plt.subplots(figsize=(6.5, 5.5))
+    for q, c, nom in ((np.zeros(3), "lightgray", "nol holat (M)"), (th, "tab:blue", "theta = (30°, 45°, -45°)")):
+        P = nuqtalar(q); ax.plot(P[:, 0], P[:, 1], "o-", color=c, lw=6, mfc="black", mec="black", label=nom)
+    ax.set_xlim(-0.1, 0.95); ax.set_ylim(-0.15, 0.7); ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.legend(loc="upper left")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

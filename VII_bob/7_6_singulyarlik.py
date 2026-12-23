@@ -19,3 +19,17 @@ if __name__ == '__main__':
     gci = np.mean(inv); print(f'Delta, z=-0.80 m kesimi: GCI ~ {gci:.3f}, nuqtalar {len(inv)}')
     assert 0 < gci <= 1
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Teskari Yakobian determinanti: nol nuqtalar singulyarlikdir."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(7, 4.5)); ax.plot(np.degrees(ph), d); ax.axhline(0, color="black", lw=1)
+    k = np.where(np.diff(np.sign(d)))[0]; ax.plot(np.degrees(ph[k]), 0 * k, "ro", label="singulyarlik")
+    ax.set_xlabel("platforma burchagi phi, grad"); ax.set_ylabel("det J_inv"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

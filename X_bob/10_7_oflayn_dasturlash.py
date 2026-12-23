@@ -19,3 +19,18 @@ if __name__ == '__main__':
     assert INV == 41000 and saving == 117400 and abs(payback - 4.19) < 0.01 and abs(n_be - 1.83) < 0.01
     assert auto == 2940
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Yillik xarajatning yangi mahsulotlar soniga bog'liqligi."""
+    import matplotlib.pyplot as plt
+    n = list(range(0, 16)); fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.plot(n, [downtime_cost(T_TEACH, i) / 1000 for i in n], label="o'rgatish usuli"); ax.plot(n, [(downtime_cost(T_TOUCH, i) + MAINT + INV / AMORT) / 1000 for i in n], label="oflayn dasturlash (investitsiya bilan)")
+    ax.axvline(n_be, color="gray", ls="--"); ax.annotate(f"zararsizlik nuqtasi {n_be:.2f}", (n_be, 100), (6, 0), textcoords="offset points")
+    ax.set_xlabel("yangi mahsulotlar soni, ta/yil"); ax.set_ylabel("xarajat, ming $/yil"); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

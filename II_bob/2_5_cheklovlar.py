@@ -39,3 +39,28 @@ for v, w in [(0.5, 0), (0, 0.5), (-0.5, 0), (0, -0.5)]:
 print("yakuniy konfiguratsiya:", q.round(4))
 assert np.allclose(q, [0.5 - 0.5*np.cos(0.5), -0.5*np.sin(0.5), 0], atol=1e-3)
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """To'rt zvenoli mexanizm va nogolonom robotning yo'li."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    t1 = np.radians(60); A = L1*np.array([np.cos(t1), np.sin(t1)]); B = A + L2*np.array([np.cos(sol[0]), np.sin(sol[0])])
+    ax1.plot([0, L0], [0, 0], "k-", lw=2)
+    for P, Q, c, nom in ((np.zeros(2), A, "tab:blue", "krivoship"), (A, B, "tab:orange", "shatun"), (np.array([L0, 0]), B, "tab:green", "koromislo")):
+        ax1.plot([P[0], Q[0]], [P[1], Q[1]], "o-", color=c, lw=5, mfc="white", label=nom)
+    ax1.set_aspect("equal"); ax1.legend(); ax1.set_title("to'rt zvenoli mexanizm"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m")
+    p = np.zeros(3); yol = [p]
+    for v, w in [(0.5, 0), (0, 0.5), (-0.5, 0), (0, -0.5)]:
+        for _ in range(20): p = drive(p, v, w, 0.05, 50); yol.append(p)
+    yol = np.array(yol)
+    ax2.plot(yol[:, 0], yol[:, 1], color="tab:blue")
+    ax2.quiver(yol[::10, 0], yol[::10, 1], np.cos(yol[::10, 2]), np.sin(yol[::10, 2]), color="gray", scale=18, width=0.005)
+    ax2.plot(0, 0, "go", label="boshlanish"); ax2.plot(yol[-1, 0], yol[-1, 1], "ro", label="oxiri")
+    ax2.set_aspect("equal"); ax2.legend(); ax2.set_title("yon tomonga siljish manyovri"); ax2.set_xlabel("x, m"); ax2.set_ylabel("y, m")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

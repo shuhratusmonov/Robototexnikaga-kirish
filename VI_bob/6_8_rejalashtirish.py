@@ -15,3 +15,24 @@ if __name__ == '__main__':
     best = min(makespan(p) for p in itertools.permutations(ISH)); print('to\'liq saralash Cmax', best)
     assert makespan(s) == best
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Ikki tartib uchun Gant diagrammalari."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(2, 1, figsize=(10, 5), sharex=True)
+    for ax_i, tartib, nom in ((ax[0], "ABCDEF", "alifbo tartibi"), (ax[1], s, "Jonson qoidasi")):
+        t1 = t2 = 0
+        for k, j in enumerate(tartib):
+            x, y = ISH[j]; b2 = max(t2, t1 + x)
+            for sat, bosh, q in ((1, t1, x), (0, b2, y)):
+                ax_i.barh(sat, q, left=bosh, color=f"C{ord(j) - 65}", edgecolor="white"); ax_i.text(bosh + q / 2, sat, j, ha="center", va="center", color="white")
+            t1 += x; t2 = b2 + y
+        ax_i.set_yticks([0, 1]); ax_i.set_yticklabels(["nazorat", "payvandlash"]); ax_i.set_title(f"{nom}: Cmax = {t2} min")
+    ax[1].set_xlabel("vaqt, min"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -36,3 +36,19 @@ if __name__ == '__main__':
     X, _ = simulate('rk4', 0.01, tau=lambda x: grav(x[:2], G0, Ml, Gl, Sl))           # tau = g(theta)
     assert np.abs(X[:, :2]).max() < 1e-9; print('gravitatsiya kompensatsiyasi: robot joyida qoldi')
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Erkin tushish: Eyler va RK4 usullari bir xil qadamda."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4.5), sharex=True)
+    for usul, dt, c, uslub in (("rk4", 0.001, "black", "-"), ("rk4", 0.01, "tab:green", "--"), ("eyler", 0.01, "tab:red", "-")):
+        Y, _ = simulate(usul, dt); t = dt * np.arange(len(Y))
+        for i in range(2): ax[i].plot(t, np.degrees(Y[:, i]), color=c, ls=uslub, label=f"{'RK4' if usul == 'rk4' else 'Eyler'}, dt = {dt} s")
+    for i in range(2): ax[i].set_xlabel("vaqt, s"); ax[i].set_ylabel(f"theta{i + 1}, grad"); ax[i].legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -38,3 +38,18 @@ if __name__ == '__main__':
         Jb = jacobian_body(B, t)
         assert np.isclose((Jb.T @ F) @ dth, F @ (Jb @ dth))
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Presslashda bo'g'im momentlarining chegaraga nisbati."""
+    import matplotlib.pyplot as plt
+    ulush = 100 * np.abs(tau[1:]) / tau_max[1:]
+    fig, ax = plt.subplots(figsize=(7, 4.5))
+    ax.bar_label(ax.bar([f"{i}-bo'g'im" for i in range(2, 7)], ulush, color="tab:blue"), fmt="%.1f")
+    ax.set_ylabel("chegaraning ulushi, %"); ax.set_title("50 N presslash kuchida (1-bo'g'im yuklanmagan)")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

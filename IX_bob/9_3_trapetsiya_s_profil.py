@@ -16,3 +16,19 @@ if __name__ == '__main__':
     q, vv, aa = zip(*[trapezoid(d, v, a, x) for x in np.linspace(0, Tt, 2001)])
     assert np.isclose(q[-1], d) and np.isclose(max(vv), v)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Trapetsiyasimon va S-simon profillar."""
+    import matplotlib.pyplot as plt
+    x = np.linspace(0, Tt, 2001); fig, ax = plt.subplots(1, 3, figsize=(13, 4))
+    for i, (tr, sp, nom) in enumerate(((q, Q, "yo'l, m"), (vv, V, "tezlik, m/s"), (aa, A, "tezlanish, m/s²"))):
+        ax[i].plot(x, tr, label=f"trapetsiya, {Tt:.2f} s"); ax[i].plot(t[::100], sp[::100], label=f"S-profil, {Ts:.2f} s")
+        ax[i].set_xlabel("vaqt, s"); ax[i].set_ylabel(nom); ax[i].legend(fontsize=8)
+    fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

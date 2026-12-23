@@ -22,3 +22,20 @@ print(f"nazariy barqaror xato (P va FF+P): {ess:.4f} grad")
 assert abs(res["P"][0] - 10.222) < 0.01 and abs(res["FF+P"][0] - 0.301) < 0.005
 assert abs(abs(res["FF+P"][1]) - ess) < 1e-3 and abs(res["FF+PI"][1]) < 1e-3
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Uch boshqaruv qonunidagi kuzatish xatosi."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 2, figsize=(11, 4.5))
+    for name, law in laws.items():
+        t, e = sim_velocity(law, thd, T=4.0, drift=0.05); ax[0].plot(t, np.degrees(e), label=name)
+        if name != "P": ax[1].plot(t, np.degrees(e), label=name, color="C1" if name == "FF+P" else "C2")
+    ax[0].set_title("uchala qonun"); ax[1].set_title("yaqindan: FF+P va FF+PI")
+    for a in ax: a.set_xlabel("vaqt, s"); a.set_ylabel("xato, grad"); a.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

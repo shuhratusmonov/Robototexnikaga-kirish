@@ -22,12 +22,12 @@ if __name__ == '__main__':
         cand = [ik_2R(x, y, e) for e in (1, -1)]
         assert any(np.allclose(wrap(np.array(c) - t), 0, atol=1e-7) for c in cand)
     try:
-        import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+        import matplotlib.pyplot as plt
         a = np.linspace(0, 2*np.pi, 300); fig, ax = plt.subplots(figsize=(5, 5))
         for r in (abs(L1 - L2), L1 + L2): ax.plot(r*np.cos(a), r*np.sin(a), 'k')
         for s, c in zip(sols, ('C0', 'C1')):
             p1 = L1*np.array([np.cos(s[0]), np.sin(s[0])]); ax.plot([0, p1[0], 0.5], [0, p1[1], 0.3], 'o-', color=c)
-        ax.set_aspect('equal'); fig.savefig('6_1_ishchi_fazo.png', dpi=150)
+        ax.set_aspect('equal'); fig.savefig('6_1_ishchi_fazo.png', dpi=150); plt.show()
     except ImportError:
         pass
     print("barcha sinovlar o'tdi")

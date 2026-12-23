@@ -34,3 +34,19 @@ if __name__ == '__main__':
     print('yelka singulyarligi: theta2 ~', np.degrees(ts[k]).round(1), 'grad, sigma_min =', f(ts[k]).round(5))
     assert f(ts[k]) < 1e-3
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Singulyarlik yaqinida bo'g'im tezligining o'sishi."""
+    import matplotlib.pyplot as plt
+    d = np.linspace(1, 90, 500); r, w = th2_dot_radial(np.radians(d))
+    fig, ax = plt.subplots(figsize=(7, 4.5)); ax.semilogy(d, np.abs(w))
+    q = np.array([60, 30, 10, 5, 2, 1]); ax.semilogy(q, np.abs(th2_dot_radial(np.radians(q))[1]), "ro", label="5.5-jadval nuqtalari")
+    ax.invert_xaxis(); ax.set_xlabel("theta2, grad (0 - qo'l to'liq yozilgan)"); ax.set_ylabel("|theta2_dot|, rad/s"); ax.legend()
+    ax.set_title("ishchi organ 0,2 m/s tezlik bilan radial harakatlanganda")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

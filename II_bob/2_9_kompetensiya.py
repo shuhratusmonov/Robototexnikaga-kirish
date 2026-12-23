@@ -13,3 +13,20 @@ if __name__ == '__main__':
     t40 = (jami(16.0, 40, 0.90) - jami(10.0, 40, 0.85)) * soat; print('40 ta dasturda tejam %.0f $' % t40)
     assert abs(tn(16, 8, 0.9) - 16 * 0.9 ** 3) < 1e-9 and tejam > kurs
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """O'rganish egri chiziqlari."""
+    import matplotlib.pyplot as plt
+    n = np.arange(1, 41)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    for t1, q, nom in ((16.0, 0.90, "kurssiz"), (10.0, 0.85, "kurs bilan")):
+        ax1.plot(n, tn(t1, n, q), label=nom); ax2.plot(n, np.cumsum(tn(t1, n, q)), label=nom)
+    ax1.set_ylabel("bitta dasturga vaqt, soat"); ax2.set_ylabel("jami vaqt, soat")
+    for ax in (ax1, ax2): ax.set_xlabel("dastur tartib raqami"); ax.set_ylim(0); ax.legend()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

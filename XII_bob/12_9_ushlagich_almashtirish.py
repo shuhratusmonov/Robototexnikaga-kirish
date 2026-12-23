@@ -19,3 +19,17 @@ for k, (I, t, dt) in opts.items():
 assert abs(base - 60_000) < 1e-6 and abs(res["avtomatik almashtirgich"][0] - 1250) < 1e-6
 assert abs(res["avtomatik almashtirgich"][1] - 3.10) < 0.01 and res["universal ushlagich"][0] > base * 0.69
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Variantlar bo'yicha yillik xarajat va investitsiya."""
+    import matplotlib.pyplot as plt
+    nom = [k.replace(" ", "\n", 1) for k in opts]; x = range(len(nom)); fig, ax = plt.subplots(figsize=(8.5, 4.8))
+    ax.bar_label(ax.bar([i - 0.2 for i in x], [res[k][0] / 1000 for k in opts], 0.4, label="yillik xarajat"), fmt="%.1f"); ax.bar_label(ax.bar([i + 0.2 for i in x], [o[0] / 1000 for o in opts.values()], 0.4, label="investitsiya"), fmt="%.1f")
+    ax.set_xticks(list(x)); ax.set_xticklabels(nom, fontsize=8); ax.set_ylabel("ming $"); ax.legend(); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

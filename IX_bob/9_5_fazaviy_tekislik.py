@@ -32,3 +32,19 @@ if __name__ == '__main__':
     print(f'tezlik chegarasi: s\' <= {np.sqrt(xv):.2f} 1/s')
     assert np.isclose(np.sqrt(xv), 4.0, atol=1e-6) and np.sqrt(xm) > 4.0
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Fazaviy tekislikdagi tezlik chegaralari."""
+    import matplotlib.pyplot as plt
+    sk = np.linspace(0, 1, 101); m = [np.sqrt(mvc(*path_coeffs(*path(i), p))) for i in sk]
+    fig, ax = plt.subplots(figsize=(7, 4.5)); ch = np.minimum(m, np.sqrt(xv))
+    ax.plot(sk, m, color="tab:blue", label="moment chegarasi (MVC)"); ax.axhline(np.sqrt(xv), color="tab:red", ls="--", label="dvigatel tezligi chegarasi")
+    ax.fill_between(sk, 0, ch, color="tab:green", alpha=0.2, label="ruxsat etilgan soha")
+    ax.set_ylim(0, 20); ax.set_xlabel("yo'l parametri s"); ax.set_ylabel("s', 1/s"); ax.legend(loc="upper left")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -22,3 +22,20 @@ assert abs(res["HM, model 0,8"][0] - 1.349) < 0.01
 assert res["HM, 3 kg"][1] > 8.0 > res["HM+I, 3 kg"][1] > 1.5
 assert res["PID, 3 kg"][1] < 0.5 and res["HM, model 3 kg"][0] < 0.02
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Kuzatish xatosi: aniq model va modellanmagan 3 kg yuk."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(1, 2, figsize=(12, 4.8), sharey=True)
+    for name, c, pl in cases:
+        if "model" in name: continue
+        log = sim_2r(c, payload=pl); ax[int(pl > 0)].plot(log[:, 0], np.degrees(log[:, 5]), label=name)
+    for a, nom in zip(ax, ("yuksiz (model aniq)", "3 kg modellanmagan yuk")): a.set_title(nom); a.set_xlabel("vaqt, s"); a.legend()
+    ax[0].set_ylabel("|e|, grad")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

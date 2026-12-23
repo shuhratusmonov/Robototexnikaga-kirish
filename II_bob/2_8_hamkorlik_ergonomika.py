@@ -13,3 +13,20 @@ if __name__ == '__main__':
     print('RWL %.2f kg, LI %.2f' % (r, L / r))                   # (2.24)
     assert L / r > 2
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Ruxsat etilgan tezlikning robot massasiga bog'liqligi va LI ko'rsatkichi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4.5))
+    mR = np.linspace(0.5, 30, 200)
+    ax1.plot(mR, v_pfl(280.0, 75e3, 0.6, mR)[0]); ax1.plot(10, v, "ro", label=f"m_R = 10 kg: {v:.2f} m/s")
+    ax1.set_xlabel("robotning effektiv massasi, kg"); ax1.set_ylabel("ruxsat etilgan tezlik, m/s"); ax1.legend()
+    b = ax2.bar(["yuk massasi", "tavsiya etilgan\nchegara (RWL)"], [L, r], color=["tab:red", "tab:green"]); ax2.bar_label(b, fmt="%.1f")
+    ax2.set_ylabel("kg"); ax2.set_title(f"LI = {L / r:.2f}")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

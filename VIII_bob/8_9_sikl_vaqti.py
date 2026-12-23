@@ -42,3 +42,18 @@ if __name__ == '__main__':
     S = (6 - 3.5) * 12000 - 9000                                            # (8.62)
     print('virtual ishga tushirish tejami:', S, '$'); assert S == 21000
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Foydali yukning eng qisqa vaqt va unumdorlikka ta'siri."""
+    import matplotlib.pyplot as plt
+    yuk = np.array(list(R)); T = np.array([R[p][0] for p in R]); Q = np.array([output(R[p][1]) / 1e6 for p in R])
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    ax1.plot(yuk, T, "o-"); ax1.set_ylabel("eng qisqa harakat vaqti, s"); ax2.plot(yuk, Q, "o-", color="tab:green"); ax2.set_ylabel("yillik unumdorlik, mln dona")
+    for ax in (ax1, ax2): ax.set_xlabel("foydali yuk, kg")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

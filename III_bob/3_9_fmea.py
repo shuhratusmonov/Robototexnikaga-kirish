@@ -9,3 +9,19 @@ if __name__ == '__main__':
     yangi = rpn(8, 2, 3); print('TCP choralaridan keyin RPN =', yangi)  # avtomatik TCP tekshiruvi
     assert R[0][1] == 240 and R[1][1] == 168 and yangi == 48
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Nosozliklarning xavf ustuvorligi."""
+    import matplotlib.pyplot as plt
+    nom = [n for n, _, _ in R][::-1]; qiy = [v for _, v, _ in R][::-1]
+    fig, ax = plt.subplots(figsize=(9, 4))
+    ax.bar_label(ax.barh(nom, qiy, color="tab:blue"), padding=3)
+    ax.barh(nom[-1], yangi, color="tab:green", label=f"TCP choralaridan keyin: {yangi}")
+    ax.set_xlabel("RPN = S·O·D"); ax.set_xlim(0, 270); ax.legend(loc="lower right"); fig.tight_layout()
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -35,3 +35,21 @@ reach = inside & (allowed(*sols[0]) | allowed(*sols[1]))
 print(f"yuza: chegaralarsiz {inside.sum()*h*h:.3f}, chegaralar bilan {reach.sum()*h*h:.3f} m^2")
 assert abs(inside.sum()*h*h - np.pi*(0.7**2 - 0.1**2)) < 0.01
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Ishchi fazo: bo'g'im chegaralari bilan va chegaralarsiz."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6, 6))
+    ax.contourf(X, Y, inside.astype(int) + reach, levels=[0.5, 1.5, 2.5], colors=["lightgray", "tab:blue"], alpha=0.6)
+    for name, (x, y) in {"P": (0.30, 0.45), "Q": (-0.20, 0.50), "R": (0.50, -0.30)}.items():
+        s, ich = ik_2r(x, y); ok = ich and any(allowed(*q) for q in s)
+        ax.plot(x, y, "o", color="tab:green" if ok else "red", ms=9); ax.annotate(name, (x, y), (7, 7), textcoords="offset points")
+    ax.plot(0, 0, "ks"); ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m")
+    ax.set_title("ko'k - yetiladigan zona, kulrang - chegaralar taqiqlagan zona")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

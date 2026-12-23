@@ -28,3 +28,23 @@ center = np.array([-v[1], v[0]]) / w      # oniy aylanish markazi
 print("tezlik vinti:", w, v, " tezlik:", r_dot, " markaz:", center)
 assert np.allclose(r_dot, [0.0, 0.15]) and np.allclose(center, c)
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Robot bazasi, kamera va detal koordinata tizimlari."""
+    import matplotlib.pyplot as plt
+    fig, ax = plt.subplots(figsize=(6.5, 5.5))
+    for T, nom, d in ((np.eye(3), "{s} baza", (-30, -16)), (T_sc, "{c} kamera", (10, -8)), (T_sp, "{p} detal", (-62, 6))):
+        o = T[:2, 2]
+        for k, c in ((0, "tab:red"), (1, "tab:green")):
+            ax.annotate("", o + 0.12*T[:2, k], o, arrowprops=dict(arrowstyle="->", color=c, lw=2))
+        ax.plot(*o, "ko", ms=5); ax.annotate(nom, o, d, textcoords="offset points")
+    ax.plot([0, T_sc[0, 2], T_sp[0, 2]], [0, T_sc[1, 2], T_sp[1, 2]], ":", color="gray")
+    ax.set_xlim(-0.15, 1.05); ax.set_ylim(-0.4, 0.3); ax.set_aspect("equal")
+    ax.set_title("qizil - x o'qi, yashil - y o'qi"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

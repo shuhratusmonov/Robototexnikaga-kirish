@@ -27,3 +27,24 @@ if __name__ == '__main__':
     T = np.array([0.05, 0.10, 0.02, 0.15, 0.08])                # o'lchamlar zanjiri, +- mm
     print('eng yomon holat %.3f, RSS %.3f mm' % (T.sum(), np.sqrt((T ** 2).sum())))   # (3.34)
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Takrorlanuvchanlik nuqtalari va jarayon gistogrammasi."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5))
+    d = P - Pc; m = d.mean(0); a = np.linspace(0, 2 * np.pi, 200)
+    ax1.plot(d[:, 0], d[:, 1], ".", label="erishilgan holatlar"); ax1.plot(0, 0, "r+", ms=14, label="buyurilgan nuqta")
+    ax1.plot([0, m[0]], [0, m[1]], "k--", lw=1); ax1.plot(m[0] + RP * np.cos(a), m[1] + RP * np.sin(a), color="gray", label="RP radiusi")
+    ax1.set_aspect("equal"); ax1.legend(fontsize=8); ax1.set_title(f"AP = {AP:.3f} mm, RP = {RP:.3f} mm (xy proyeksiya)")
+    ax1.set_xlabel("x xatosi, mm"); ax1.set_ylabel("y xatosi, mm")
+    s = x.std(ddof=1); g = np.linspace(-0.6, 0.6, 300)
+    ax2.hist(x, 20, density=True, alpha=0.6); ax2.plot(g, np.exp(-(g - x.mean())**2 / (2 * s**2)) / (s * np.sqrt(2 * np.pi)), "k")
+    for lim in (-0.5, 0.5): ax2.axvline(lim, color="tab:red", ls="--")
+    ax2.set_title(f"Cp = {Cp:.2f}, Cpk = {Cpk:.2f}"); ax2.set_xlabel("og'ish, mm"); ax2.set_ylabel("zichlik")
+    plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")
