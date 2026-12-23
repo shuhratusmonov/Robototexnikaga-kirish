@@ -19,7 +19,7 @@
 | `XIII_bob/` | XIII bob. G'ildirakli mobil robotlar (`mobile.py` moduli: omni/mekanum kinematika, differensial robot va avtomobil, Li qavsi, Dubins yo'llari, Kanayama kuzatish, odometriya, mobil manipulyator) |
 | `colab/` | Interaktiv Colab daftarlari (har bobga 2 ta, slayderli simulyatsiya) |
 
-Ishga tushirish: Python 3.9+ va NumPy kerak, III bob uchun SciPy ham; V–VI boblarda rasmlar uchun ixtiyoriy Matplotlib (`pip install numpy scipy`; ixtiyoriy: `modern_robotics`).
+Ishga tushirish: Python 3.9+ va NumPy kerak, III bob uchun SciPy ham; I, V va VI boblarda rasmlar uchun ixtiyoriy Matplotlib (`pip install numpy scipy`; ixtiyoriy: `modern_robotics`).
 
 ```
 cd IV_bob
