@@ -9,7 +9,7 @@ JADVAL = [  # nom, m, N, J, f ro'yxati, kutilgan dof
     ("Krivoship-shatun", 3, 4, 4, [1]*4, 1),
     ("3xRPR", 3, 8, 9, [1]*9, 3),
     ("3xRRR", 3, 8, 9, [1]*9, 3),
-    ("Styuart-Gou 6xUPS", 6, 14, 18, [2]*6 + [1]*6 + [3]*6, 6),
+    ("Styuart-Goff 6xUPS", 6, 14, 18, [2]*6 + [1]*6 + [3]*6, 6),
     ("Tripod 3xUPS + UP", 6, 9, 11, [2]*4 + [1]*4 + [3]*3, 3),
 ]
 if __name__ == '__main__':

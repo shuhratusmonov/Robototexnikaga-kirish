@@ -26,10 +26,10 @@ if __name__ == '__main__':
         E, Ecu = cycle_energy(T); res[T] = E
         print(f'T = {T:.2f} s: {E:6.1f} J/sikl (mis isroflari {Ecu:.1f} J)')
     assert np.isclose(res[0.55], 172.7, atol=0.2) and np.isclose(res[1.2], 85.1, atol=0.2)
-    n = 4000 * 3600 / 4.0; dE = (res[0.55] - res[1.2]) * n / 3.6e6         # kWh/yil (9.38)
-    print(f'sekinlashtirish tejami: {dE:.1f} kWh/yil = {0.10*dE:.1f} $/yil')
+    n = 4000 * 3600 / 4.0; dE = (res[0.55] - res[1.2]) * n / 3.6e6         # kVt*soat/yil (9.38)
+    print(f'sekinlashtirish tejami: {dE:.1f} kVt*soat/yil = {0.10*dE:.1f} $/yil')
     assert np.isclose(dE, 87.7, atol=0.3)
-    idle = 1500 * (0.150 - 0.040)                                            # eko-rejim, kWh/yil
-    print(f'tanaffuslarda eko-rejim: {idle:.0f} kWh/yil = {0.10*idle:.1f} $/yil')
+    idle = 1500 * (0.150 - 0.040)                                            # eko-rejim, kVt*soat/yil
+    print(f'tanaffuslarda eko-rejim: {idle:.0f} kVt*soat/yil = {0.10*idle:.1f} $/yil')
     assert idle > dE
     print("barcha sinovlar o'tdi")

@@ -1,4 +1,4 @@
-"""7.3-paragraf. Styuart-Gou platformasi: (7.10) teskari va (7.12)-(7.13) to'g'ri kinematika."""
+"""7.3-paragraf. Styuart-Goff platformasi: (7.10) teskari va (7.12)-(7.13) to'g'ri kinematika."""
 import numpy as np
 from parallel import AS, BS, H0, rpy, sg_ik, sg_fk
 def tekshir(p, R, rmin=0.55, rmax=0.85):

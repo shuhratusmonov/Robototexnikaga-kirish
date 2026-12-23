@@ -27,13 +27,13 @@ if __name__ == '__main__':
         M, c, g = lagrange_2r(th, dth)
         err = max(err, np.abs(M @ ddth + c + g - rnea(th, dth, ddth, G0, np.zeros(6), Ml, Gl, Sl)).max())
     print('Lagranj bilan eng katta farq: %.1e N*m' % err); assert err < 1e-10
-    # fazoviy 3R: statik tashqi wrench -> tau = J_b^T F_tip (V bob)
+    # fazoviy 3R: statik tashqi kuch vinti -> tau = J_b^T F_tip (V bob)
     Ml3, Gl3, Sl3, Mee = model_3r()
     Blist = [Ad(Tinv(Mee)) @ s for s in Sl3]
     th = np.radians([20, -35, 60]); F = np.array([1.0, -2.0, 0.5, 30, -10, 50])
     t_tip = rnea(th, np.zeros(3), np.zeros(3), np.zeros(3), F, Ml3, Gl3, Sl3)
     assert np.allclose(t_tip, jacobian_body(Blist, th).T @ F)
-    print('3R: tashqi wrench momentlari', t_tip.round(3), '= J_b^T F')
+    print('3R: tashqi kuch vinti momentlari', t_tip.round(3), '= J_b^T F')
     g3 = rnea(th, np.zeros(3), np.zeros(3), np.array([0, 0, -9.81]), np.zeros(6), Ml3, Gl3, Sl3)
     print('3R: gravitatsion momentlar', g3.round(3)); assert abs(g3[0]) < 1e-9     # 1-o'q vertikal
     print("barcha sinovlar o'tdi")

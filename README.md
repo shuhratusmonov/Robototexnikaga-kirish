@@ -15,7 +15,7 @@
 | `IX_bob/` | IX bob. Trayektoriyalarni hosil qilish (`traj.py` moduli: vaqt masshtablari, trapetsiya/S-profil, splayn, TOPP-RA) |
 | `X_bob/` | X bob. Harakatni rejalashtirish (`plan.py` moduli: to'qnashuvni aniqlash, A*, RRT, RRT-Connect, PRM, potensial maydon, silliqlash) |
 | `XI_bob/` | XI bob. Robotlarni boshqarish (`ctrl.py` moduli: xatolik dinamikasi, PID, PD + gravitatsiya, hisoblangan momentlar, vazifalar fazosi, kuch, impedans va admittans) |
-| `XII_bob/` | XII bob. Ushlash va manipulyatsiya (`grasp.py` moduli: kontakt holatlari, wrenchlar, shakl va kuch bo'yicha qamrash, ishqalanish konusi, epsilon ko'rsatkichi, ushlash kuchi, itarish va statika) |
+| `XII_bob/` | XII bob. Ushlash va manipulyatsiya (`grasp.py` moduli: kontakt holatlari, kuch vintlari, shakl va kuch bo'yicha qamrash, ishqalanish konusi, epsilon ko'rsatkichi, ushlash kuchi, itarish va statika) |
 | `XIII_bob/` | XIII bob. G'ildirakli mobil robotlar (`mobile.py` moduli: omni/mekanum kinematika, differensial robot va avtomobil, Li qavsi, Dubins yo'llari, Kanayama kuzatish, odometriya, mobil manipulyator) |
 | `colab/` | Interaktiv Colab daftarlari (har bobga 2 ta, slayderli simulyatsiya) |
 

@@ -1,23 +1,23 @@
 """VIII bob uchun umumiy funksiyalar: ochiq zanjirlar dinamikasi.
 Belgilar Lynch va Park «Modern Robotics» kitobiga mos: Mlist -- massa markazlari
 koordinata tizimlari orasidagi uy holatidagi o'tishlar, Glist -- 6x6 fazoviy
-inertsiya matritsalari, Slist -- fazoviy vint o'qlari."""
+inersiya matritsalari, Slist -- fazoviy vint o'qlari."""
 import numpy as np
 from kin import skew, exp6, Ad, Tinv
 
 def ad(V):
-    """[ad_V] -- twistning Li qavsi matritsasi (8.20)."""
+    """[ad_V] -- tezlik vintining Li qavsi matritsasi (8.20)."""
     w, v = skew(V[:3]), skew(V[3:])
     A = np.zeros((6, 6)); A[:3, :3] = w; A[3:, :3] = v; A[3:, 3:] = w
     return A
 
 def G_body(m, I):
-    """Fazoviy inertsiya matritsasi G_b = diag(I_b, m E) (8.18)."""
+    """Fazoviy inersiya matritsasi G_b = diag(I_b, m E) (8.18)."""
     G = np.zeros((6, 6)); G[:3, :3] = I; G[3:, 3:] = m * np.eye(3)
     return G
 
 def steiner(I, m, p):
-    """Shteyner teoremasi (8.15): inertsiya tenzorini p ga ko'chirish."""
+    """Shteyner teoremasi (8.15): inersiya tenzorini p ga ko'chirish."""
     p = np.asarray(p, float)
     return I + m * (p @ p * np.eye(3) - np.outer(p, p))
 

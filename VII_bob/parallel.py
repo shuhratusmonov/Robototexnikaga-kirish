@@ -1,5 +1,5 @@
 """VII bob. Parallel mexanizmlar kinematikasi uchun umumiy funksiyalar.
-3xRPR tekis mexanizm, Styuart-Gou platformasi va Delta roboti."""
+3xRPR tekis mexanizm, Styuart-Goff platformasi va Delta roboti."""
 import numpy as np
 from kin import skew, log3
 
@@ -56,7 +56,7 @@ def rpr_all_fk(rho, n=4000, seed=1, A=A3, B=B3):
         if not any(np.allclose(x, s, atol=1e-6) for s in sols): sols.append(x)
     return sorted(sols, key=lambda s: s[2])
 
-# ------------------------ Styuart-Gou platformasi (7.3) ------------------------
+# ------------------------ Styuart-Goff platformasi (7.3) ------------------------
 RB, RP, H0 = 0.50, 0.25, 0.60            # asos va platforma radiuslari, uy balandligi, m
 _ab = np.radians([0 - 15, 0 + 15, 120 - 15, 120 + 15, 240 - 15, 240 + 15])
 _ap = np.radians([-60 + 15, 60 - 15, 60 + 15, 180 - 15, 180 + 15, 300 - 15])

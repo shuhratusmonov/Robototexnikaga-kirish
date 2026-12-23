@@ -7,7 +7,7 @@ if __name__ == '__main__':
     assert np.allclose(Jn, Ji, atol=1e-5); print('3xRPR J_inv:\n', Ji.round(4))
     print('rho_dot:', (Ji @ [0.1, 0, 0.5]).round(4), ' f:', np.linalg.solve(Ji.T, [0, 50.0, 0]).round(2))
     p, R = np.array([0.05, -0.03, 0.65]), rpy(*np.radians([5, -3, 10])); J6 = sg_Jinv(p, R)
-    for k in range(6):                            # Styuart-Gou: sonli tekshirish
+    for k in range(6):                            # Styuart-Goff: sonli tekshirish
         d = e*np.eye(6)[k]; dr = (sg_ik(p + d[3:], expso3(d[:3]) @ R) - sg_ik(p, R)) / e
         assert np.allclose(dr, J6[:, k], atol=1e-5)
     F = np.array([0, 0, 0, 0, 0, 2000.0])

@@ -1,4 +1,4 @@
-"""13.1-paragraf. Omni va mekanum g'ildirakli robotlar: asos twisti V_b dan g'ildirak tezliklari
+"""13.1-paragraf. Omni va mekanum g'ildirakli robotlar: asos tezlik vinti V_b dan g'ildirak tezliklari
 (13.1)-(13.2) va asos koordinatalaridan fazoviy koordinatalarga o'tish (13.3)."""
 import numpy as np
 from mobile import H_mecanum, H_omni3, body_to_space

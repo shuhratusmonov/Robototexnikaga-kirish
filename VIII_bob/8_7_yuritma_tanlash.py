@@ -17,7 +17,7 @@ def cycle(payload=3.0, T=0.6, dwell=0.4, dt=1e-3):
     return np.array(rows)
 
 def motor_torque(P, Jm, G=100, eta=0.85, tc=4.0, b=2.0):
-    """(8.52): dvigatel momenti (ishqalanish va rotor inertsiyasi bilan)."""
+    """(8.52): dvigatel momenti (ishqalanish va rotor inersiyasi bilan)."""
     _, tau, v, a = P.T
     return (tau + tc * np.sign(v) + b * v) / (eta * G) + Jm * G * a
 

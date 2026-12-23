@@ -1,5 +1,5 @@
 """12.1-paragraf. Kontakt kinematikasi: stol ustidagi jismning (B -- qo'zg'almas stol) ikki chekka
-nuqtasidagi kontakt holatlarini twist bo'yicha aniqlash (12.1)-(12.3).
+nuqtasidagi kontakt holatlarini tezlik vinti bo'yicha aniqlash (12.1)-(12.3).
 Holatlar: R -- dumalash/yopishish, S -- sirpanish, B -- ajralish, X -- kirib ketish."""
 import numpy as np
 from grasp import contact_mode

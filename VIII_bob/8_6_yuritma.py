@@ -16,7 +16,7 @@ def urdf_check(path):
     return out
 
 def friction(dq, tc=4.0, ts=5.0, vs=0.05, b=2.0):
-    """(8.48): Kulon + Stribek + qovushoq ishqalanish."""
+    """(8.48): Kulon + Stribek + qovushqoq ishqalanish."""
     return (tc + (ts - tc) * np.exp(-(dq / vs) ** 2)) * np.sign(dq) + b * dq
 
 def flex_step(k=2e4, Jl=2.89, Jr=1.2, tau=10.0, T=0.4, dt=1e-5):

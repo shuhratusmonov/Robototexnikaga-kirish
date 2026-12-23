@@ -51,6 +51,6 @@ assert np.allclose(T8[:3, :3], np.eye(3)) and np.allclose(T8[:3, 3], [0, 0, -0.0
 # Vintburagich tizimi: z_t pastga, boshi vint o'qida
 T_st = np.eye(4); T_st[:3, :3] = np.diag([1, -1, -1]); T_st[:3, 3] = [0.6, 0.2, 0.05]
 th_dot = 31.4
-Vb = np.array([0, 0, th_dot, 0, 0, h*th_dot])     # jism twisti
+Vb = np.array([0, 0, th_dot, 0, 0, h*th_dot])     # jismning tezlik vinti
 assert np.allclose(Ad(T_st) @ Vb, S2*th_dot)       # (3.21): Vs = S * theta_dot
 print("barcha sinovlar o'tdi")

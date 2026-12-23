@@ -63,7 +63,7 @@ def ref_2r(t, T=1.0):
     d = QB - QA; return QA + s * d, sd * d, sdd * d
 
 def scaled(p, k):
-    """Modeldagi massa va inertsiyalarni k marta noto'g'ri baholash (model xatosi)."""
+    """Modeldagi massa va inersiyalarni k marta noto'g'ri baholash (model xatosi)."""
     q = dict(p)
     for key in ('m1', 'm2', 'I1', 'I2'): q[key] = p[key] * k
     return q

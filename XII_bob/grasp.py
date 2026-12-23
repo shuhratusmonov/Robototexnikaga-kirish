@@ -1,4 +1,4 @@
-"""XII bob. Ushlash va manipulyatsiya: kontakt kinematikasi, kontakt wrenchlari, shakl va kuch
+"""XII bob. Ushlash va manipulyatsiya: kontakt kinematikasi, kontakt kuch vintlari, shakl va kuch
 bo'yicha qamrash (form/force closure), ishqalanish konuslari, ushlash sifati, ushlash kuchi,
 ag'darilish va sirpanish, itarish."""
 import numpy as np
@@ -7,7 +7,7 @@ from scipy.spatial import ConvexHull
 
 # ---------------- kontakt kinematikasi (12.1)-(12.3) ----------------
 def point_vel(V, p):
-    """Tekis twist V = (w, vx, vy) bilan harakatlanayotgan jismdagi p nuqtaning tezligi."""
+    """Tekis tezlik vinti V = (w, vx, vy) bilan harakatlanayotgan jismdagi p nuqtaning tezligi."""
     w, vx, vy = V
     return np.array([vx - w * p[1], vy + w * p[0]])
 
@@ -19,14 +19,14 @@ def contact_mode(VA, VB, p, n, tol=1e-9):
     if vn > tol: return 'B'
     return 'R' if np.linalg.norm(dv) < tol else 'S'
 
-# ---------------- kontakt wrenchlari va shakl bo'yicha qamrash (12.4)-(12.7) ----------------
+# ---------------- kontakt kuch vintlari va shakl bo'yicha qamrash (12.4)-(12.7) ----------------
 def wrench(p, n):
-    """(12.4): tekis kontakt wrenchi F = (m_z, f_x, f_y), m_z = p x n."""
+    """(12.4): tekis kontakt kuch vinti F = (m_z, f_x, f_y), m_z = p x n."""
     n = np.asarray(n, float) / np.linalg.norm(n)
     return np.array([p[0] * n[1] - p[1] * n[0], n[0], n[1]])
 
 def closure(F):
-    """(12.5)-(12.6): ustunlari F bo'lgan wrenchlar butun fazoni musbat qamraydimi.
+    """(12.5)-(12.6): ustunlari F bo'lgan kuch vintlari butun fazoni musbat qamraydimi.
     Shart: rank F = n va F k = 0, k_i >= 1 tizimi yechimga ega (chiziqli dasturlash)."""
     F = np.asarray(F, float); n, j = F.shape
     if np.linalg.matrix_rank(F) < n: return False, None
@@ -59,7 +59,7 @@ def antipodal_ok(p1, n1, p2, n2, mu):
 
 # ---------------- ushlash sifati (12.11) ----------------
 def epsilon_quality(contacts, mu, L=1.0):
-    """(12.11): Ferrari--Kanni epsilon ko'rsatkichi: birlik normal kuchli kontakt wrenchlari
+    """(12.11): Ferrari--Kanni epsilon ko'rsatkichi: birlik chekka kuchli kontakt kuch vintlari
     qavariq qobig'i ichiga sig'adigan, markazi koordinata boshida bo'lgan eng katta shar radiusi.
     Moment L ga bo'linadi (o'lchovsizlash). Qamrash bo'lmasa 0."""
     W = friction_wrenches(contacts, mu) * np.c_[[1 / L, 1, 1]]
@@ -89,8 +89,8 @@ def tip_or_slide(F_h, mu, m, w):
     return ('sirpanish' if F_slide < F_tip else "ag'darilish"), F_slide, F_tip
 
 def equilibrium(contacts, mu, w_ext):
-    """(12.14): ishqalanish konuslaridagi kontakt kuchlari tashqi wrench w_ext ni muvozanatlay oladimi:
-    E k = -w_ext, k >= 0 (E -- konus chekka wrenchlari). Qaytaradi: (mumkin, k)."""
+    """(12.14): ishqalanish konuslaridagi kontakt kuchlari tashqi kuch vinti w_ext ni muvozanatlay oladimi:
+    E k = -w_ext, k >= 0 (E -- konus chekka kuch vintlari). Qaytaradi: (mumkin, k)."""
     E = friction_wrenches(contacts, mu)
     r = linprog(np.ones(E.shape[1]), A_eq=E, b_eq=-np.asarray(w_ext, float), bounds=[(0, None)] * E.shape[1], method='highs')
     return r.status == 0, (r.x if r.status == 0 else None)
