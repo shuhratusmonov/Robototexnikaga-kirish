@@ -1,4 +1,4 @@
-"""9.4-paragraf. Oraliq nuqtalardan o'tuvchi kubik trayektoriyalar (9.18)-(9.22)."""
+"""9.4-paragraf. Oraliq nuqtalardan o'tuvchi kubik trayektoriyalar (9.18)-(9.21)."""
 import numpy as np
 from traj import via_heuristic, via_cubic, spline_vel
 

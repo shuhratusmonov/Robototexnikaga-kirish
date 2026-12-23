@@ -1,11 +1,11 @@
 """6.7-paragraf. Qayta sozlash (SMED) va iqtisodiy partiya: (6.29)-(6.31)."""
 import numpy as np
-def Q_opt(D, S, H):                                              # (6.30)
+def Q_opt(D, S, H):                                              # (6.29)
     return np.sqrt(2 * D * S / H)
 def tahlil(tc_min, Dv=70000, k=6, c_h=320.0, H=1.8, ts=22.0, T_mav=4000 * 3600 * 0.9):
-    S = tc_min / 60 * c_h + 25.0                                 # (6.31): to'xtash + sinov detali
+    S = tc_min / 60 * c_h + 25.0                                 # (6.30): to'xtash + sinov detali
     Q = Q_opt(Dv, S, H); n = k * Dv / Q                          # har bir tur uchun Q*
-    T_prod = T_mav - n * tc_min * 60                             # (6.29)
+    T_prod = T_mav - n * tc_min * 60                             # (6.31)
     yuk = k * Dv * ts / T_prod; xar = n * S + k * Q / 2 * H
     return S, Q, n, T_prod, yuk, xar
 if __name__ == '__main__':

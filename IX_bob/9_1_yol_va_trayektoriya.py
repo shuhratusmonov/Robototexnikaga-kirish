@@ -1,4 +1,4 @@
-"""9.1-paragraf. Yo'l va trayektoriya: bo'g'im fazosidagi va dekart fazosidagi to'g'ri chiziqlar (9.2)-(9.7)."""
+"""9.1-paragraf. Yo'l va trayektoriya: bo'g'im fazosidagi va dekart fazosidagi to'g'ri chiziqlar (9.3)-(9.6)."""
 import numpy as np
 from traj import fk2r, ik2r, screw_path, decoupled_path
 
@@ -16,11 +16,11 @@ if __name__ == '__main__':
     qa, qb = ik2r(*A), ik2r(*B)
     print('theta_A =', np.degrees(qa).round(2), ' theta_B =', np.degrees(qb).round(2))
     s = np.linspace(0, 1, 1001)
-    P = np.array([fk2r(qa + si * (qb - qa)) for si in s])               # (9.2)
+    P = np.array([fk2r(qa + si * (qb - qa)) for si in s])               # (9.3)
     dv = deviation(P, A, B); k = np.argmax(dv)
     print(f'bo\'g\'im fazosidagi chiziq: eng katta og\'ish {1e3*dv[k]:.0f} mm (s = {s[k]:.2f})')
     assert np.isclose(dv[k], 0.1316, atol=5e-4)
-    Q = np.array([ik2r(*(A + si * (B - A))) for si in s])                # (9.5)
+    Q = np.array([ik2r(*(A + si * (B - A))) for si in s])                # (9.4)
     print('dekart chiziq: theta2 oralig\'i', np.degrees(Q[:, 1].min()).round(2), '...', np.degrees(Q[:, 1].max()).round(2))
     assert np.isclose(np.degrees(Q[:, 1].max()), 109.64, atol=0.01)
     assert np.allclose([fk2r(q) for q in Q], A + s[:, None] * (B - A), atol=1e-9)

@@ -11,7 +11,7 @@ def model(L1=L1, L2=L2):
     return M, S
 M, S = model()
 th = np.radians([30, -60, 90, -120, -90, 0])
-def point(k, q):                                   # (4.19): T_{s,k} = e^{[S1]th1}...e^{[Sk]thk} M_k
+def point(k, q):                                   # (4.17): T_{s,k} = e^{[S1]th1}...e^{[Sk]thk} M_k
     T = np.eye(4)
     for i in range(k): T = T @ exp6(S[i], th[i])
     return (T @ np.r_[q, 1])[:3]

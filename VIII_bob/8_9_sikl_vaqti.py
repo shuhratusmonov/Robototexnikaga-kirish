@@ -3,7 +3,7 @@ import numpy as np
 from dyn import rnea, model_2r, quintic, G0
 
 QA, QB, TMAX = np.radians([-30, 60]), np.radians([60, -30]), np.array([180.0, 60.0])
-G, N_MAX = 100, 6000                       # uzatish soni, dvigatel ayl/min (8.7)
+G, N_MAX = 100, 6000                       # uzatish soni, dvigatel ayl/min (8.7-paragraf)
 
 def peak(T, payload, N=301):
     Ml, Gl, Sl = model_2r(payload=payload); P = np.zeros(2)

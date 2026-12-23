@@ -1,5 +1,5 @@
 """11.1-paragraf. Ikkinchi tartibli xatolik dinamikasi e'' + Kd e' + Kp e = 0 (11.2):
-o'ta rostlanish va rostlanish vaqtini formulalar (11.4)-(11.5) va sonli yechim bo'yicha taqqoslash."""
+o'ta rostlanish va rostlanish vaqtini formulalar (11.5)-(11.6) va sonli yechim bo'yicha taqqoslash."""
 import numpy as np
 from ctrl import second_order, sim_error, step_metrics
 
@@ -7,7 +7,7 @@ wn = 20.0
 rows = []
 for zeta in (0.3, 0.7, 1.0, 2.0):
     Kp, Kd = wn**2, 2 * zeta * wn                  # (11.3)
-    Mp_f, ts_f = second_order(wn, zeta)            # (11.4)-(11.5)
+    Mp_f, ts_f = second_order(wn, zeta)            # (11.5)-(11.6)
     t, e = sim_error(Kp, Kd)                       # (11.2)
     Mp_s, ts_s = step_metrics(t, e, 1.0)
     rows.append((zeta, Mp_f, ts_f, Mp_s, ts_s))

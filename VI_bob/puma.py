@@ -13,7 +13,7 @@ def Rx(a):
     c, s = np.cos(a), np.sin(a); return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 
 def ik_puma(T, arm=(1, 1), wrist=1):
-    """arm = (yelka: +1 old/-1 orqa, tirsak: +1/-1), wrist = +1/-1.  (6.8)-(6.15)"""
+    """arm = (yelka: +1 old/-1 orqa, tirsak: +1/-1), wrist = +1/-1.  (6.8)-(6.14)"""
     R, p = T[:3, :3], T[:3, 3]
     pw = p - D6 * R[:, 2]                                         # (6.8)
     rho2 = pw[0]**2 + pw[1]**2 - D_OFF**2

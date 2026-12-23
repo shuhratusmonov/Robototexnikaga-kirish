@@ -26,7 +26,7 @@ def wrench(p, n):
     return np.array([p[0] * n[1] - p[1] * n[0], n[0], n[1]])
 
 def closure(F):
-    """(12.6)-(12.7): ustunlari F bo'lgan wrenchlar butun fazoni musbat qamraydimi.
+    """(12.5)-(12.6): ustunlari F bo'lgan wrenchlar butun fazoni musbat qamraydimi.
     Shart: rank F = n va F k = 0, k_i >= 1 tizimi yechimga ega (chiziqli dasturlash)."""
     F = np.asarray(F, float); n, j = F.shape
     if np.linalg.matrix_rank(F) < n: return False, None

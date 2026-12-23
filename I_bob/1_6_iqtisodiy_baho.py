@@ -1,4 +1,4 @@
-"""1.6-paragraf. Robotlashtirish loyihasining texnik-iqtisodiy ko'rsatkichlari: (1.17)-(1.21)."""
+"""1.6-paragraf. Robotlashtirish loyihasining texnik-iqtisodiy ko'rsatkichlari: (1.18)-(1.21)."""
 import numpy as np
 INV = {'robot va kontroller': 62000, 'ushlagich (EOAT)': 14000, 'xavfsizlik to\'siqlari va datchiklar': 18000,
        'konveyer va paddon stansiyasi': 38000, 'loyihalash va integratsiya': 30000,
@@ -6,10 +6,10 @@ INV = {'robot va kontroller': 62000, 'ushlagich (EOAT)': 14000, 'xavfsizlik to\'
 def cash(p):
     labor = p['ishchi'] * p['ish_haqi']; benefit = labor + p['sifat'] + p['qoshimcha']
     return benefit - p['xizmat'] - p['energiya']
-def npv(I0, cf, r, N, S=0.0):                                   # (1.18)
+def npv(I0, cf, r, N, S=0.0):                                   # (1.19)
     t = np.arange(1, N + 1)
     return -I0 + np.sum(cf / (1 + r) ** t) + S / (1 + r) ** N
-def irr(I0, cf, N, S=0.0):                                      # (1.19)
+def irr(I0, cf, N, S=0.0):                                      # (1.20)
     lo, hi = -0.9, 2.0
     for _ in range(200):
         m = (lo + hi) / 2
@@ -26,10 +26,10 @@ BASE = dict(ishchi=4, ish_haqi=7800, sifat=9000, qoshimcha=16000, xizmat=4800, e
 if __name__ == '__main__':
     I0 = sum(INV.values()); cf = cash(BASE); r, N = 0.16, 8; S = 0.10 * INV['robot va kontroller']
     print('investitsiya', I0, ' yillik sof oqim', cf)
-    print('oddiy qoplanish', round(I0 / cf, 2), 'yil')                           # (1.17)
+    print('oddiy qoplanish', round(I0 / cf, 2), 'yil')                           # (1.18)
     print('NPV', round(npv(I0, cf, r, N, S)), ' IRR %', round(100 * irr(I0, cf, N, S), 1),
           ' diskont. qoplanish', round(disc_payback(I0, cf, r, N), 2))
-    tco = I0 + N * (BASE['xizmat'] + BASE['energiya']) - S                     # (1.20)
+    tco = I0 + N * (BASE['xizmat'] + BASE['energiya']) - S                     # (1.21), diskontsiz
     print('TCO (diskontsiz)', tco)
     # sezgirlik: har bir omil +-20 %
     for k in ('ish_haqi', 'qoshimcha', 'sifat', 'xizmat'):

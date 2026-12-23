@@ -2,7 +2,7 @@
 import numpy as np
 from math import erf, sqrt
 
-ANG = np.radians([-60, -30, 0, 20, 45, 70, 110, 150])                     # 8.10-jadval
+ANG = np.radians([-60, -30, 0, 20, 45, 70, 110, 150])                     # 8.11-jadval
 TAU = np.array([10.42, 18.00, 20.59, 18.88, 14.38, 7.15, -5.94, -16.41])
 m2, r2, L2, g = 5.0, 0.20, 0.40, 9.81
 Phi = lambda x: 0.5 * (1 + erf(x / sqrt(2)))

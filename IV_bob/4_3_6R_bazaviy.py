@@ -10,7 +10,7 @@ S = [screw_rev([0, 0, 1], [0, 0, 0]),
      screw_rev([0, 1, 0], [L1 + L2, 0, H1]),
      screw_rev([0, 0, -1], [L1 + L2, W1, 0]),
      screw_rev([0, 1, 0], [L1 + L2, 0, H1 - H2])]
-print(np.round(np.array(S), 3))                                   # 4.3-jadval
+print(np.round(np.array(S), 3))                                   # 4.2-jadval
 T1 = fk_space(M, S, [0, -np.pi/2, 0, 0, np.pi/2, 0])
 print(np.round(T1, 3))
 assert np.allclose(T1, [[0, -1, 0, 0.095], [1, 0, 0, 0.109], [0, 0, 1, 0.988], [0, 0, 0, 1]], atol=1e-9)

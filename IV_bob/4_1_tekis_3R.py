@@ -9,11 +9,11 @@ def Rz_tr(t, a):
 def fk_3r_formula(L, th):
     c = np.cumsum(th)                                   # th1, th1+th2, th1+th2+th3
     x = np.sum(L * np.cos(c)); y = np.sum(L * np.sin(c))
-    return x, y, c[-1]                                  # (4.1)
+    return x, y, c[-1]                                  # (4.2)
 
 def fk_3r_chain(L, th):
     T = np.eye(4); a_prev = 0.0
-    for Li, ti in zip(L, th):                           # (4.3): T04 = T01 T12 T23 T34
+    for Li, ti in zip(L, th):                           # (4.3)-(4.4): T04 = T01 T12 T23 T34
         T = T @ Rz_tr(0, a_prev) @ Rz_tr(ti, 0); a_prev = Li
     return T @ Rz_tr(0, a_prev)
 

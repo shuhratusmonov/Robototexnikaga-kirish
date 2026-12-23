@@ -24,7 +24,7 @@ if __name__ == '__main__':
     M = m * 9.81 * L; print('bilak momenti', round(M, 2), 'N*m, ruxsat', Mmax); assert M < Mmax
     w, lam, CI, CR = ahp(A); print('AHP vaznlar', dict(zip(KRIT, w.round(3))), 'lam', round(lam, 3), 'CR', round(CR, 3))
     assert CR < 0.10
-    N = np.where(BEN, X / X.max(0), X.min(0) / X)               # (2.17) normallash
-    S = N @ w; print('vaznli ball', S.round(3))
+    N = np.where(BEN, X / X.max(0), X.min(0) / X)               # normallash
+    S = N @ w; print('vaznli ball', S.round(3))                 # (2.17)
     C = topsis(X, w, BEN); print('TOPSIS', C.round(3))
     print('barcha sinovlar o\'tdi')

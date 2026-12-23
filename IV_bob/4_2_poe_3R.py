@@ -3,7 +3,7 @@ import numpy as np
 from kin import exp6, fk_space, screw_rev, screw_pri
 
 L1, L2, L3 = 0.40, 0.30, 0.10
-M = np.eye(4); M[0, 3] = L1 + L2 + L3                         # nol holat (4.7)
+M = np.eye(4); M[0, 3] = L1 + L2 + L3                         # nol holat (4.5)
 S = [screw_rev([0, 0, 1], [0, 0, 0]),                        # (0,0,1, 0,0,0)
      screw_rev([0, 0, 1], [L1, 0, 0]),                       # (0,0,1, 0,-L1,0)
      screw_rev([0, 0, 1], [L1 + L2, 0, 0])]                  # (0,0,1, 0,-(L1+L2),0)

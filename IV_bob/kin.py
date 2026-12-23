@@ -28,23 +28,23 @@ def Tinv(T):
     return Ti
 
 def fk_space(M, Slist, th):
-    """(4.13): T = e^{[S1]th1} ... e^{[Sn]thn} M"""
+    """(4.7): T = e^{[S1]th1} ... e^{[Sn]thn} M"""
     T = np.eye(4)
     for S, t in zip(Slist, th):
         T = T @ exp6(S, t)
     return T @ M
 
 def fk_body(M, Blist, th):
-    """(4.16): T = M e^{[B1]th1} ... e^{[Bn]thn}"""
+    """(4.14): T = M e^{[B1]th1} ... e^{[Bn]thn}"""
     T = M.copy()
     for B, t in zip(Blist, th):
         T = T @ exp6(B, t)
     return T
 
 def screw_rev(w, q):
-    """Aylanma bo'g'im: S = (w, -w x q)  (4.14)"""
+    """Aylanma bo'g'im: S = (w, -w x q)  (4.8)"""
     w = np.asarray(w, float); return np.r_[w, -np.cross(w, q)]
 
 def screw_pri(v):
-    """Ilgarilanma bo'g'im: S = (0, v)  (4.15)"""
+    """Ilgarilanma bo'g'im: S = (0, v)  (4.9)"""
     return np.r_[0, 0, 0, np.asarray(v, float)]

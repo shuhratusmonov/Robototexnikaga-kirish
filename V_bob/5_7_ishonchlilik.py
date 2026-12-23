@@ -1,4 +1,4 @@
-"""5.7-paragraf. Reduktor resursi (5.29)-(5.30), tayyorlik (5.31)-(5.32), quvvat va energiya (5.33)-(5.34)."""
+"""5.7-paragraf. Reduktor resursi (5.29)-(5.30), tayyorlik (5.31)-(5.32), quvvat va energiya (5.33)."""
 import numpy as np
 REJIM = np.array([  # moment N*m, tezlik ayl/min, vaqt ulushi
     [620, 12, 0.25], [380, 18, 0.35], [150, 6, 0.40]])
@@ -20,7 +20,7 @@ if __name__ == '__main__':
     print('katak MTBF %.0f soat, MTTR %.2f soat, tayyorlik %.5f' % (MTBF_s, MTTR_s, A))
     print('8 soatlik smenada buzilmaslik ehtimolligi %.4f' % np.exp(-8 / MTBF_s))           # (5.32)
     print('yillik kutiladigan to\'xtashlar (4000 soat):', round(4000 / MTBF_s, 2), 'marta,', round(4000 * (1 - A), 1), 'soat')
-    # energiya: o'rtacha mexanik quvvat (5.33) va yillik energiya (5.34)
+    # energiya: o'rtacha mexanik quvvat (5.33) va yillik energiya
     P_mex = 1.1; eta = 0.72; P_kut = 0.35; ulush = 0.65                                      # kVt
     E = 4000 * (ulush * P_mex / eta + (1 - ulush) * P_kut); print('yillik energiya %.0f kVt*soat' % E)
     print('barcha sinovlar o\'tdi')

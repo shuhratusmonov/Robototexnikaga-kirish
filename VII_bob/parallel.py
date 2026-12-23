@@ -28,7 +28,7 @@ def rpr_ik(x, A=A3, B=B3):
     return np.array([np.linalg.norm(p + R @ B[i] - A[i]) for i in range(3)])
 
 def rpr_Jinv(x, A=A3, B=B3):
-    """(7.18): rho_dot = J_inv x_dot (x_dot = (px', py', phi'))."""
+    """(7.19): rho_dot = J_inv x_dot (x_dot = (px', py', phi'))."""
     p, R = np.array(x[:2]), rot2(x[2]); J = np.zeros((3, 3))
     for i in range(3):
         b = R @ B[i]; u = p + b - A[i]; u = u / np.linalg.norm(u)
@@ -99,7 +99,7 @@ RD, rD, LA, LB = 0.20, 0.05, 0.35, 0.80   # asos, platforma radiuslari; yelka, b
 PHI = np.radians([0, 120, 240])
 
 def delta_ik(P, R=RD, r=rD, la=LA, lb=LB):
-    """(7.14)-(7.15): platforma markazi P -> uch yelka burchagi (pastga musbat)."""
+    """(7.15)-(7.16): platforma markazi P -> uch yelka burchagi (pastga musbat)."""
     th = []
     for ph in PHI:
         c, s = np.cos(ph), np.sin(ph)
@@ -126,7 +126,7 @@ def delta_elbows(th, R=RD, r=rD, la=LA):
     return np.array(E)
 
 def delta_fk(th, R=RD, r=rD, la=LA, lb=LB):
-    """(7.16): uch sferaning kesishishi (pastki yechim)."""
+    """(7.17): uch sferaning kesishishi (pastki yechim)."""
     E = delta_elbows(th, R, r, la)
     p1, p2, p3 = E
     ex = (p2 - p1) / np.linalg.norm(p2 - p1)
@@ -142,7 +142,7 @@ def delta_fk(th, R=RD, r=rD, la=LA, lb=LB):
     return min(sols, key=lambda q: q[2])
 
 def delta_J(P, R=RD, r=rD, la=LA, lb=LB):
-    """(7.21): A P_dot = B th_dot, J = A^{-1} B (P_dot = J th_dot)."""
+    """(7.22): A P_dot = B th_dot, J = A^{-1} B (P_dot = J th_dot)."""
     th = delta_ik(P, R, r, la, lb); E = delta_elbows(th, R, r, la)
     A = np.zeros((3, 3)); Bm = np.zeros((3, 3))
     for k, (ph, t) in enumerate(zip(PHI, th)):
