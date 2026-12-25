@@ -19,6 +19,10 @@ if __name__ == '__main__':
     tejam = n * (t_teach - t_olp) * c_h; I, C = 28000, 4000
     print('yillik tejam', tejam, ' qoplanish', round(I / (tejam - C), 2), 'yil')
     print('zararsizlik nuqtasi n* =', round((I / 3 + C) / ((t_teach - t_olp) * c_h), 2), 'yangi dastur/yil (3 yilda qoplash)')  # (4.26)
+    # sezgirlik: oflayn dasturni ko'chirish 2 soatdan uzoqroq cho'zilsa-chi?
+    for t in (0.0, 2.0, 4.0, 6.0):
+        E = n * (t_teach - t) * c_h
+        print(f't_olp = {t:.0f} soat: tejam {E:.0f}, qoplanish {I / (E - C):.2f} yil, n* = {(I / 3 + C) / ((t_teach - t) * c_h):.2f}')
     print('barcha sinovlar o\'tdi')
 
 def chizma():

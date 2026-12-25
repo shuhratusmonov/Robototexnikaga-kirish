@@ -18,8 +18,8 @@ for name, (m, N, js) in cases.items():
 
 # Sinov: ochiq zanjirda dof bo'g'imlar erkinligi yig'indisiga teng
 assert gruebler(6, 4, [1, 2, 3]) == 6
-# Ortiqcha bog'li parallelogramm: formula 0 beradi (haqiqiysi 1)
-assert gruebler(3, 5, [1] * 6) == 0
+# 2.4-misol, ikki parallel relsdagi karetka: formula -1 beradi (haqiqiysi 1)
+assert gruebler(3, 2, [1, 1]) == -1
 print("barcha sinovlar o'tdi")
 
 def chizma():

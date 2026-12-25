@@ -11,9 +11,11 @@ S = [screw_rev([0, 0, 1], [0, 0, 0]),
      screw_rev([0, 0, -1], [L1 + L2, W1, 0]),
      screw_rev([0, 1, 0], [L1 + L2, 0, H1 - H2])]
 print(np.round(np.array(S), 3))                                   # 4.2-jadval
-T1 = fk_space(M, S, [0, -np.pi/2, 0, 0, np.pi/2, 0])
+# Tekshiruv holati: asos 90 grad, 1-zveno tik, 2-zveno gorizontal. Javob chizmadan ko'rinadi:
+# x = -(W1 + W2), y = L2, z = H1 + L1 - H2
+T1 = fk_space(M, S, np.radians([90, -90, 90, 0, 0, 0]))
 print(np.round(T1, 3))
-assert np.allclose(T1, [[0, -1, 0, 0.095], [1, 0, 0, 0.109], [0, 0, 1, 0.988], [0, 0, 0, 1]], atol=1e-9)
+assert np.allclose(T1, [[0, 0, -1, -(W1 + W2)], [-1, 0, 0, L2], [0, 1, 0, H1 + L1 - H2], [0, 0, 0, 1]], atol=1e-9)
 T2 = fk_space(M, S, np.radians([30, -60, 90, -120, -90, 0]))      # olish holati
 print(np.round(T2, 4))
 assert np.allclose(T2[:3, 2], [0, 0, -1]) and np.allclose(T2[:3, 3], [0.5058, 0.4179, 0.1791], atol=1e-4)

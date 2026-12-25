@@ -5,8 +5,9 @@ from ik_planar import ik_2R, fk_2R, n_solutions, wrap, L1, L2
 LIM = np.radians([[-10, 170], [-150, 150]])
 
 def choose(sols, current):
+    """Chegaradagi yechimlardan eng yaqini. Farq wrap qilinmaydi: bo'g'im tayanchdan aylanib o'tolmaydi."""
     ok = [s for s in sols if all(LIM[i, 0] <= s[i] <= LIM[i, 1] for i in range(2))]
-    return min(ok, key=lambda s: np.abs(wrap(np.array(s) - current)).sum()) if ok else None
+    return min(ok, key=lambda s: np.abs(np.array(s) - current).sum()) if ok else None
 
 if __name__ == '__main__':
     sols = [np.array(ik_2R(0.5, 0.3, e)) for e in (1, -1)]
@@ -15,6 +16,8 @@ if __name__ == '__main__':
     best = choose(sols, np.radians([50, -60]))
     print('tanlandi:', np.degrees(best).round(2))
     assert np.allclose(np.degrees(best), [59.45, -67.98], atol=0.01)
+    # tayanch: theta2 = 150 dan -150 gacha yo'l 60 emas, 300 grad, shuning uchun ikkinchisi yaqinroq
+    assert np.allclose(choose(np.radians([[0, -150], [80, 60]]), np.radians([0, 150])), np.radians([80, 60]))
     assert n_solutions(0.5, 0.3) == 2 and n_solutions(0.7, 0) == 1 and n_solutions(0.05, 0) == 0
     rng = np.random.default_rng(0)
     for _ in range(1000):

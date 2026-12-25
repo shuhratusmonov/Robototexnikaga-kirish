@@ -13,7 +13,7 @@ def topsis(X, w, benefit):                                       # (2.18)
 KRIT = ['TCO', 'qamrov', 'yuk zaxirasi', 'aniqlik', 'xavfsizlik/joy', 'servis']
 A = np.array([[1, 2, 3, 4, 2, 3], [1/2, 1, 2, 3, 1, 2], [1/3, 1/2, 1, 2, 1/2, 1],
               [1/4, 1/3, 1/2, 1, 1/3, 1/2], [1/2, 1, 2, 3, 1, 2], [1/3, 1/2, 1, 2, 1/2, 1]])
-# muqobillar: TCO ming $, qamrov %, yuk zaxirasi koeff., takrorlanuvchanlik mm, joy m^2, servis ball
+# muqobillar: TCO ming $, qamrov %, yuk zaxirasi koeff., takroriylik mm, joy m^2, servis ball
 X = np.array([[86, 78, 1.25, 0.02, 9.5, 8], [94, 100, 2.08, 0.03, 10.5, 9], [88, 100, 2.08, 0.05, 6.0, 7]], float)
 BEN = np.array([False, True, True, False, False, True])
 if __name__ == '__main__':

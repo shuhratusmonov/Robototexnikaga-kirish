@@ -28,7 +28,7 @@ if __name__ == '__main__':
         U, sig, Vt = np.linalg.svd(J)
         print(name, 'rang =', np.linalg.matrix_rank(J, 1e-8), ' yo\'qolgan yo\'nalish u6 =', U[:, -1].round(3))
         assert np.linalg.matrix_rank(J, 1e-8) == 5                     # (5.22)
-    # yelka singulyarligi: 4- va 5-o'qlar kesishgan nuqta x=0 tekislikka tushadi
+    # yelka singulyarligi: 5- va 6-o'qlar kesishgan nuqta 1-o'qdan o'tib, 2-o'qqa parallel tekislikka tushadi
     f = lambda t2: np.linalg.svd(jacobian_space(S, [0, t2, np.pi/2, 0, -np.pi/2, 0]), compute_uv=False)[-1]
     ts = np.linspace(-np.pi, 0, 1801); k = np.argmin([f(t) for t in ts])
     print('yelka singulyarligi: theta2 ~', np.degrees(ts[k]).round(1), 'grad, sigma_min =', f(ts[k]).round(5))

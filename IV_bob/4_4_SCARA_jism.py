@@ -14,9 +14,11 @@ print(np.round(Tb, 4))
 assert np.allclose(Tb, Ts)
 assert np.allclose(Tb[:3, 3], [0.2815, 0.4375, 0.22], atol=1e-4)
 assert np.isclose(np.degrees(np.arctan2(Tb[1, 0], Tb[0, 0])), 45)
-# Asbob almashtirish: yangi asbob 60 mm uzun -> faqat M va B o'zgaradi
+# Asbob almashtirish: yangi asbob 60 mm uzun -> M o'zgaradi, umumiy holda B ham
+# (bu yerda uzayish asbobning z o'qi bo'ylab, shuning uchun B sonlari o'zgarmaydi)
 Tt = np.eye(4); Tt[2, 3] = 0.06
 M2 = M @ Tt; B2 = [Ad(Tinv(Tt)) @ b for b in B]
+assert np.allclose(B2, B)
 assert np.allclose(fk_body(M2, B2, th), Tb @ Tt)
 assert np.allclose(fk_body(M2, B2, th)[:3, 3], [0.2815, 0.4375, 0.16], atol=1e-4)
 print("barcha sinovlar o'tdi")
