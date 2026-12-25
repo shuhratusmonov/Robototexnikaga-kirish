@@ -45,7 +45,7 @@ def chizma():
         ax = fig.add_subplot(1, 2, j + 1, projection="3d"); q = nuqtalar(th); T = fk_space(M, S, th); assert np.allclose(q[-1], T[:3, 3])
         for a, b, c in zip(q[:-1], q[1:], rang): ax.plot(*np.array([a, b]).T, color=c, lw=6)
         ax.plot(*q.T, "ko", ms=5); ax.plot(q[:, 0], q[:, 1], -0.1, color="lightgray", lw=2)       # poldagi soya
-        for k, c in enumerate(("tab:red", "tab:green", "tab:blue")): ax.quiver(*T[:3, 3], *(0.15*T[:3, k]), color=c, lw=2)
+        for k, c in enumerate(("#D4481A", "tab:green", "tab:blue")): ax.quiver(*T[:3, 3], *(0.15*T[:3, k]), color=c, lw=2)
         ax.set_xlim(-0.1, 0.9); ax.set_ylim(-0.3, 0.7); ax.set_zlim(-0.1, 0.9); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m")
         ax.set_title(f"{nom}: flanets ({T[0, 3]:.3f}; {T[1, 3]:.3f}; {T[2, 3]:.3f}) m")
     fig.tight_layout(); plt.show()

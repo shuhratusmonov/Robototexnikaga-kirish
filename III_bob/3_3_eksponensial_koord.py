@@ -54,8 +54,8 @@ print("barcha sinovlar o'tdi")
 def chizma():
     """R1 dan R2 ga bitta o'q atrofida silliq o'tish."""
     import matplotlib.pyplot as plt
-    def uchlik(ax, R, p, L, nom=""):              # koordinata tizimi: x qizil, y yashil, z ko'k
-        for k, c in enumerate(("tab:red", "tab:green", "tab:blue")):
+    def uchlik(ax, R, p, L, nom=""):              # koordinata tizimi: x to'q sariq, y yashil, z ko'k
+        for k, c in enumerate(("#D4481A", "tab:green", "tab:blue")):
             ax.quiver(*p, *(L*np.asarray(R)[:, k]), color=c, lw=2)
         ax.text(*p, "  " + nom)
     fig = plt.figure(figsize=(12, 5)); ax = fig.add_subplot(1, 2, 1, projection="3d")

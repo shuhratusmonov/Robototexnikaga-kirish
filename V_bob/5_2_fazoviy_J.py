@@ -53,7 +53,7 @@ def chizma():
     ax1.annotate("", q, p[:2], arrowprops=dict(arrowstyle="->", color="black", lw=2.5)); ax1.plot([], [], color="black", label=f"yig'indi {np.linalg.norm(p_dot[:2]):.2f} m/s")
     ax1.set_xlim(-0.15, 0.65); ax1.set_ylim(-0.1, 0.75); ax1.set_aspect("equal"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m"); ax1.set_title("tezliklar vektor kabi qo'shiladi"); ax1.legend(fontsize=8, loc="lower right"); ax1.grid(alpha=0.3)
     k = np.arange(4)
-    for i, (n, c) in enumerate(zip("xyz", ("tab:red", "tab:green", "tab:blue"))): ax2.bar(k + 0.26*(i - 1), v[:, i], 0.26, color=c, label=f"v{n}")
+    for i, (n, c) in enumerate(zip("xyz", ("#D4481A", "tab:green", "tab:blue"))): ax2.bar(k + 0.26*(i - 1), v[:, i], 0.26, color=c, label=f"v{n}")
     ax2.axhline(0, color="black", lw=0.8); ax2.set_xticks(k, [f"{j+1}-bo'g'im" for j in k]); ax2.set_ylabel("uch tezligiga hissa, m/s"); ax2.set_title("4-bo'g'im uchni siljitmaydi, faqat buradi"); ax2.legend()
     fig.tight_layout(); plt.show()
 

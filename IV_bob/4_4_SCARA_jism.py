@@ -31,7 +31,7 @@ def chizma():
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(10, 4.8))
     ax1.plot([0, E[0]], [0, E[1]], lw=7, color="tab:blue", label="1-zveno"); ax1.plot([E[0], U[0]], [E[1], U[1]], lw=7, color="tab:orange", label="2-zveno")
     ax1.plot([0, E[0], U[0]], [0, E[1], U[1]], "ko")
-    for k, c in ((0, "tab:red"), (1, "tab:green")):
+    for k, c in ((0, "#D4481A"), (1, "tab:green")):
         ax1.annotate("", U + 0.1*Tb[:2, k], U, arrowprops=dict(arrowstyle="->", color=c, lw=2))
     ax1.set_xlim(-0.1, 0.55); ax1.set_ylim(-0.1, 0.6); ax1.set_aspect("equal"); ax1.legend(loc="upper left"); ax1.set_title("yuqoridan ko'rinish"); ax1.set_xlabel("x, m"); ax1.set_ylabel("y, m")
     r = np.hypot(*U)

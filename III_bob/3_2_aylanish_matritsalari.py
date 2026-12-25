@@ -48,7 +48,7 @@ def chizma():
     import matplotlib.pyplot as plt
     fig = plt.figure(figsize=(12, 5)); ax = fig.add_subplot(1, 2, 1); a = np.linspace(0, 2*np.pi, 200); rad = 150*np.sin(D(10))
     ax.plot(rad*np.cos(a), rad*np.sin(a), ":", color="gray"); ax.plot(0, 0, "ko", mfc="white", ms=9, label="tik holatda so'rg'ich uchi")
-    for v, c, nom in (([1, 0], "tab:red", "x_s"), (R_st[:2, 0], "tab:pink", "x_t")):
+    for v, c, nom in (([1, 0], "#D4481A", "x_s"), (R_st[:2, 0], "tab:pink", "x_t")):
         ax.annotate("", 36*np.array(v), (0, 0), arrowprops=dict(arrowstyle="->", color=c, lw=1.5)); ax.text(*(38*np.array(v)), nom, color=c)
     for z, c, nom in ((z_fix, "tab:orange", "x_s atrofida 10 grad"), (z_body, "tab:purple", "x_t atrofida 10 grad")):
         ax.plot([0, 150*z[0]], [0, 150*z[1]], color=c, lw=3); ax.plot(150*z[0], 150*z[1], "o", color=c, ms=10, label=nom)

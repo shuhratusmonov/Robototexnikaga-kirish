@@ -57,7 +57,7 @@ def chizma():
         for i, c in enumerate(("tab:blue", "tab:orange", "tab:green")): ax.plot(x[i:i+2, 0], x[i:i+2, 1], color=c, lw=8, alpha=a, solid_capstyle="round", label=f"link{i+1}" if a == 1 else None)
         ax.plot(x[:, 0], x[:, 1], "ko", ms=6, alpha=a)
         for T, nom in zip(P[1:], nomlar):
-            for k, c in ((0, "tab:red"), (1, "tab:green")): ax.annotate("", T[:2, 3] + 0.09*T[:2, k], T[:2, 3], arrowprops=dict(arrowstyle="->", color=c, lw=1.8, alpha=a))
+            for k, c in ((0, "#D4481A"), (1, "tab:green")): ax.annotate("", T[:2, 3] + 0.09*T[:2, k], T[:2, 3], arrowprops=dict(arrowstyle="->", color=c, lw=1.8, alpha=a))
             if a == 1: ax.annotate(nom, T[:2, 3], (10, -16), textcoords="offset points", fontsize=9)
     p = fk_space(M, S, th)[:2, 3]; ax.plot(*p, "x", color="tab:red", ms=14, mew=3, label="PoE natijasi")
     ax.set_xlim(-0.15, 1.0); ax.set_ylim(-0.15, 0.75); ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.grid(alpha=0.3); ax.legend(loc="upper right")
