@@ -26,3 +26,29 @@ if __name__ == '__main__':
         T = fk_space(M, S, np.array([0.3, 0.5, 0.2, 0.4, t5, 0.3]))
         assert np.allclose(fk_space(M, S, ik_stanford(T)), T)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Ikki qo'l yechimi va yetish sohasi."""
+    import matplotlib.pyplot as plt
+    from stanford import H, D_OFF, L0
+    fig = plt.figure(figsize=(15, 5)); rang = ["gray", "gray", "tab:blue", "tab:orange", "tab:green"]
+    for j, arm in enumerate((1, -1)):
+        th = ik_stanford(Tsd, arm); Q = [(0, (0, 0, 0)), (0, (0, 0, H)), (1, (0, D_OFF, H)), (2, (L0, D_OFF, H)), (3, (L0, D_OFF, H)), (6, tuple(M[:3, 3]))]
+        q = np.array([(fk_space(np.eye(4), S[:k], th[:k]) @ [*r, 1])[:3] for k, r in Q]); assert np.allclose(q[-1], Tsd[:3, 3])
+        ax = fig.add_subplot(1, 3, j + 1, projection="3d")
+        for a, b, c in zip(q[:-1], q[1:], rang): ax.plot(*np.array([a, b]).T, color=c, lw=5)
+        ax.plot(*q.T, "ko", ms=4); ax.plot(*q[-1], "o", color="tab:red", ms=8); ax.plot(q[:, 0], q[:, 1], 0, color="lightgray", lw=2)
+        ax.set_xlim(-0.4, 0.7); ax.set_ylim(-0.4, 0.7); ax.set_zlim(0, 1.0); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m")
+        ax.set_title(f"yelka {'oldinda' if arm > 0 else 'orqada'}, uzayish theta3 = {th[2]:.3f} m", fontsize=10)
+    ax = fig.add_subplot(1, 3, 3); a = np.linspace(0, 2*np.pi, 300); lo, hi = L0 + STROKE[0], L0 + STROKE[1]
+    ax.fill(hi*np.cos(a), hi*np.sin(a), color="tab:blue", alpha=0.25, label="bilak yetadi"); ax.fill(lo*np.cos(a), lo*np.sin(a), color="white"); ax.plot(lo*np.cos(a), lo*np.sin(a), "--", color="gray", lw=1)
+    for T, c, nom in ((Tsd, "tab:green", "yechim bor"), (far, "tab:red", "yetmaydi")):
+        w = T[:3, 3] - 0.10*T[:3, 2]; ax.plot(np.sqrt(w[0]**2 + w[1]**2 - D_OFF**2), w[2] - H, "o", color=c, ms=9, label=nom)
+    ax.plot(0, 0, "ks"); ax.set_aspect("equal"); ax.set_xlabel("qo'l bo'ylab r, m"); ax.set_ylabel("yelkadan balandlik s, m"); ax.set_title("qo'l tekisligidagi yetish sohasi"); ax.legend(loc="upper left", fontsize=8)
+    fig.tight_layout(w_pad=3); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

@@ -21,3 +21,23 @@ if __name__ == '__main__':
         C = N * (q * fa * Cfa + (1 - q) * fr * Cfr); print(f'{nom}: yillik xarajat {C:.0f} $')
     assert np.allclose(R, Rt, atol=5e-3)
     print('barcha sinovlar o\'tdi')
+
+def chizma():
+    """Nishonlarning tasviri, kalibrlash qoldig'i va nazorat xarajati."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2, ax3) = plt.subplots(1, 3, figsize=(14, 4.5)); u = proj(Pc); k = np.arange(1, 9)
+    ax1.plot(u[:, 0], u[:, 1], "o", ms=9); ax1.plot(640, 480, "r+", ms=14)
+    for i, uv in zip(k, u): ax1.annotate(str(i), uv, (6, 6), textcoords="offset points")
+    ax1.set_xlim(0, 1280); ax1.set_ylim(960, 0); ax1.set_aspect("equal"); ax1.set_xlabel("u, piksel"); ax1.set_ylabel("v, piksel"); ax1.set_title("8 nishon kamera tasvirida")
+    ax2.bar(k, 1000*err); ax2.axhline(1000*np.sqrt((err**2).mean()), color="tab:red", ls="--", label="RMS"); ax2.set_xlabel("nishon raqami"); ax2.set_ylabel("qoldiq xato, mm"); ax2.set_title("kalibrlashdan keyin"); ax2.legend()
+    nomlar = ["qattiq", "yumshoq"]; otgan = [N*q*f*Cfa/1000 for f in (0.02, 0.10)]; rad = [N*(1 - q)*f*Cfr/1000 for f in (0.030, 0.008)]
+    ax3.bar(nomlar, otgan, color="tab:red", label="o'tib ketgan nuqson"); ax3.bar(nomlar, rad, bottom=otgan, color="tab:orange", label="bekor rad etilgan")
+    for i in (0, 1): ax3.text(i, otgan[i] + rad[i], f"{otgan[i] + rad[i]:.1f}", ha="center", va="bottom")
+    ax3.set_ylim(0, 1.25*max(a + b for a, b in zip(otgan, rad))); ax3.set_ylabel("yillik xarajat, ming $"); ax3.set_title("nazorat chegarasi"); ax3.legend(fontsize=8)
+    fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

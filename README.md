@@ -26,7 +26,7 @@ cd IV_bob
 python 4_1_tekis_3R.py
 ```
 
-Har bir dastur natijalardan keyin `barcha sinovlar o'tdi` deb chiqaradi. 117 dasturning 96 tasi natijani rasmda ham ko'rsatadi (ko'pchiligida `chizma()` funksiyasi). Rasm oynasi yopilgach dastur tugaydi. Matplotlib o'rnatilmagan bo'lsa, dastur rasmsiz ishlayveradi.
+Har bir dastur natijalardan keyin `barcha sinovlar o'tdi` deb chiqaradi. 117 dasturning hammasi natijani grafikda ham ko'rsatadi (ko'pchiligida `chizma()` funksiyasi). Rasm oynasi yopilgach dastur tugaydi. Matplotlib o'rnatilmagan bo'lsa, dastur rasmsiz ishlayveradi.
 
 Har bir bobdagi `n_7`…`n_9` fayllar sanoat menejmenti paragraflariga tegishli (iqtisodiy baho, OEE, FMEA, LCC, joylashuv, quvvat va h.k.).
 

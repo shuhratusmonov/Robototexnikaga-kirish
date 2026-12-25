@@ -41,3 +41,30 @@ assert np.isclose(yaw, 137.0)
 r_t = np.array([0.0, 0.04, 0.0, 1.0])
 print("barmoq uchi bazada:", (T_st @ r_t)[:3].round(4))
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Yacheykadagi tizimlar zanjiri va stol surilgandagi yangi holat."""
+    import matplotlib.pyplot as plt
+    def uchlik(ax, R, p, L, nom=""):              # koordinata tizimi: x qizil, y yashil, z ko'k
+        for k, c in enumerate(("tab:red", "tab:green", "tab:blue")):
+            ax.quiver(*p, *(L*np.asarray(R)[:, k]), color=c, lw=2)
+        ax.text(*p, "  " + nom)
+    fig = plt.figure(figsize=(12.5, 5.5)); ax = fig.add_subplot(1, 2, 1, projection="3d")
+    T_sp = T_sw @ T_wp; N = [("{s}", np.eye(4)), ("{w}", T_sw), ("{p}", T_sp), ("{t}", T_st), ("{f}", T_sf)]
+    for nom, T in N: uchlik(ax, T[:3, :3], T[:3, 3], 0.12); ax.text(*(T[:3, 3] + {"{p}": [0, 0, -0.09], "{t}": [0.05, 0, 0.03]}.get(nom, [0, 0, 0.05])), nom)
+    q = np.array([T[:3, 3] for _, T in N])
+    ax.plot(*q[:4].T, "--", color="tab:purple", lw=2, label="stol orqali: T_sw T_wp T_pt"); ax.plot(*q[[0, 4, 3]].T, color="dimgray", lw=2, label="robot orqali: T_sf T_ft")
+    ax.set_xlim(0, 1.0); ax.set_ylim(-0.5, 0.5); ax.set_zlim(0, 1.1); ax.set_box_aspect((1, 1, 1.1), zoom=1.1); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m"); ax.set_title("asbob uchiga ikki yo'l"); ax.legend(loc="upper left", fontsize=8)
+    ax2 = fig.add_subplot(1, 2, 2)
+    for A, B, c, nom in ((T_sw, T_st, "gray", "eski"), (T_sw2, T_st2, "tab:blue", "yangi")):
+        k = np.array([A @ [x, y, 0, 1] for x, y in ((0, 0), (0.5, 0), (0.5, 0.4), (0, 0.4), (0, 0))])
+        ax2.plot(k[:, 0], k[:, 1], color=c, ls="--" if nom == "eski" else "-", label=f"{nom} stol"); ax2.plot(*B[:2, 3], "o", color=c, ms=8, label=f"{nom} TCP ({B[0, 3]:.3f}; {B[1, 3]:.3f}) m")
+        ax2.annotate("", B[:2, 3] + 0.1*B[:2, 0], B[:2, 3], arrowprops=dict(arrowstyle="->", color=c, lw=2))
+    ax2.set_aspect("equal"); ax2.set_xlabel("x, m"); ax2.set_ylabel("y, m"); ax2.set_title("stol 5 sm va 2 gradus surildi, yuqoridan"); ax2.legend(fontsize=8); ax2.grid(alpha=0.3)
+    fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

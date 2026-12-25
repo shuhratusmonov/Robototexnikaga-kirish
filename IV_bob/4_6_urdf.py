@@ -39,3 +39,32 @@ assert np.allclose(fk_urdf(th)[:3, 3], [0.5107, 0.5398, 0.22], atol=1e-4)
 lim = [(float(j.find("limit").get("lower")), float(j.find("limit").get("upper"))) for j in joints if j.find("limit") is not None]
 assert all(lo <= t <= hi for t, (lo, hi) in zip(th, lim))
 print("barcha sinovlar o'tdi")
+
+def chizma():
+    """URDF zanjiridan o'qilgan robot, yuqoridan: nol holat va berilgan burchaklar."""
+    import matplotlib.pyplot as plt
+    def zanjir(q):
+        T = np.eye(4); k = 0; P = [T]
+        for j in joints:
+            T = T @ origin(j)
+            if j.get("type") != "fixed":
+                T = T @ exp6(np.r_[[float(v) for v in j.find("axis").get("xyz").split()], 0, 0, 0], q[k]); k += 1
+            P.append(T)
+        return P
+    fig, ax = plt.subplots(figsize=(8, 6.5)); nomlar = [j.get("name") for j in joints]
+    for q, a in ((np.zeros(3), 0.25), (th, 1.0)):
+        P = zanjir(q); x = np.array([T[:2, 3] for T in P[1:]])
+        for i, c in enumerate(("tab:blue", "tab:orange", "tab:green")): ax.plot(x[i:i+2, 0], x[i:i+2, 1], color=c, lw=8, alpha=a, solid_capstyle="round", label=f"link{i+1}" if a == 1 else None)
+        ax.plot(x[:, 0], x[:, 1], "ko", ms=6, alpha=a)
+        for T, nom in zip(P[1:], nomlar):
+            for k, c in ((0, "tab:red"), (1, "tab:green")): ax.annotate("", T[:2, 3] + 0.09*T[:2, k], T[:2, 3], arrowprops=dict(arrowstyle="->", color=c, lw=1.8, alpha=a))
+            if a == 1: ax.annotate(nom, T[:2, 3], (10, -16), textcoords="offset points", fontsize=9)
+    p = fk_space(M, S, th)[:2, 3]; ax.plot(*p, "x", color="tab:red", ms=14, mew=3, label="PoE natijasi")
+    ax.set_xlim(-0.15, 1.0); ax.set_ylim(-0.15, 0.75); ax.set_aspect("equal"); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.grid(alpha=0.3); ax.legend(loc="upper right")
+    ax.set_title("URDF zanjiri va PoE bitta nuqtani beradi (och rang - nol holat)"); fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

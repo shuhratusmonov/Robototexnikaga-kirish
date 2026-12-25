@@ -28,3 +28,20 @@ if __name__ == '__main__':
     assert np.allclose(Fa, Ad(Tba).T @ F)                               # kuch vinti bir xil jismni tavsiflaydi
     ev = np.linalg.eigvalsh(If); assert ev[0] + ev[1] >= ev[2]          # uchburchak tengsizligi
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Inersiya massa markazida va flanetsda, masofaning ta'siri."""
+    import matplotlib.pyplot as plt
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 4.5)); k = np.arange(3)
+    for d, J, nom in ((-0.2, I, "massa markazida"), (0.2, If, "flanetsda")): ax1.bar_label(ax1.bar(k + d, np.diag(J), 0.4, label=nom), fmt="%.3f")
+    ax1.set_xticks(k, ["x", "y", "z"]); ax1.set_xlabel("aylanish o'qi"); ax1.set_ylabel("inersiya momenti, kg*m^2"); ax1.set_title("z bo'ylab siljish z o'qiga ta'sir qilmaydi"); ax1.legend()
+    h = np.linspace(0, 0.3, 61); D = np.array([np.diag(steiner(I, m, [0, 0, a])) for a in h])
+    for i, n in enumerate("xyz"): ax2.plot(1000*h, D[:, i], label=f"I{n}")
+    ax2.axvline(120, color="gray", ls=":", label="misoldagi 120 mm"); ax2.set_xlabel("flanetsdan massa markazigacha, mm"); ax2.set_ylabel("inersiya momenti, kg*m^2"); ax2.set_title("masofa kvadrat bilan kiradi"); ax2.legend(); ax2.grid(alpha=0.3)
+    fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

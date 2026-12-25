@@ -31,3 +31,21 @@ if __name__ == '__main__':
         assert np.allclose(Js, Ad(fk_space(M, S, t)) @ Jb)
         assert np.linalg.matrix_rank(Js, 1e-9) == np.linalg.matrix_rank(Jb, 1e-9)
     print("barcha sinovlar o'tdi")
+
+def chizma():
+    """Bo'g'imlarning hissasi va asbob uzunligining ta'siri."""
+    import matplotlib.pyplot as plt
+    th = np.radians([30, -60, 90, -120, -90, 0]); J = jacobian_body(B, th); hissa = 1000*np.linalg.norm(J[3:]*dth, axis=0)
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.5))
+    b = ax1.bar([str(i) for i in range(1, 7)], hissa); ax1.bar_label(b, fmt="%.0f"); ax1.axhline(1000*v, color="black", ls="--", label=f"hammasi birga: {1000*v:.0f} mm/s")
+    ax1.set_ylim(0, 270); ax1.axhline(250, color="tab:red", ls="--", label="chegara 250 mm/s"); ax1.set_xlabel("bo'g'im"); ax1.set_ylabel("flanetsning tezligi, mm/s"); ax1.set_title("har bo'g'im yakka o'zi"); ax1.legend(fontsize=8, loc="center right")
+    L = np.linspace(0, 0.4, 201); tez = np.array([1000*np.linalg.norm(Vb[3:] + np.cross(Vb[:3], [0, 0, l])) for l in L]); Lc = 1000*np.interp(250, tez, L)
+    ax2.plot(1000*L, tez, color="tab:purple"); ax2.axhline(250, color="tab:red", ls="--"); ax2.plot(Lc, 250, "o", color="tab:red"); ax2.annotate(f"{Lc:.0f} mm", (Lc, 250), (-45, 8), textcoords="offset points")
+    ax2.set_xlabel("asbob uzunligi, mm"); ax2.set_ylabel("asbob uchining tezligi, mm/s"); ax2.set_title("o'sha harakat, turli asbob"); ax2.grid(alpha=0.3)
+    fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")

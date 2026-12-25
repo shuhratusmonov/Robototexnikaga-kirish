@@ -29,3 +29,27 @@ try:
 except ImportError:
     pass
 print("barcha sinovlar o'tdi")
+
+def nuqtalar(th):
+    """Bo'g'im markazlarining o'rni: har nuqta o'z zvenosi bilan birga ko'chadi."""
+    X = L1 + L2; Q = [(0, (0, 0, 0)), (1, (0, 0, H1)), (1, (0, W1, H1)), (2, (L1, W1, H1)), (3, (X, W1, H1)), (5, (X, W1, H1 - H2)), (6, (X, W1 + W2, H1 - H2))]
+    return np.array([(fk_space(np.eye(4), S[:k], th[:k]) @ [*q, 1])[:3] for k, q in Q])
+
+def chizma():
+    """Robotning nol holati va olish holati."""
+    import matplotlib.pyplot as plt
+    fig = plt.figure(figsize=(12, 5.5)); rang = ["gray", "gray", "tab:blue", "tab:orange", "tab:green", "tab:green"]
+    for j, (nom, th) in enumerate((("nol holat", np.zeros(6)), ("olish holati", np.radians([30, -60, 90, -120, -90, 0])))):
+        ax = fig.add_subplot(1, 2, j + 1, projection="3d"); q = nuqtalar(th); T = fk_space(M, S, th); assert np.allclose(q[-1], T[:3, 3])
+        for a, b, c in zip(q[:-1], q[1:], rang): ax.plot(*np.array([a, b]).T, color=c, lw=6)
+        ax.plot(*q.T, "ko", ms=5); ax.plot(q[:, 0], q[:, 1], -0.1, color="lightgray", lw=2)       # poldagi soya
+        for k, c in enumerate(("tab:red", "tab:green", "tab:blue")): ax.quiver(*T[:3, 3], *(0.15*T[:3, k]), color=c, lw=2)
+        ax.set_xlim(-0.1, 0.9); ax.set_ylim(-0.3, 0.7); ax.set_zlim(-0.1, 0.9); ax.set_xlabel("x, m"); ax.set_ylabel("y, m"); ax.set_zlabel("z, m")
+        ax.set_title(f"{nom}: flanets ({T[0, 3]:.3f}; {T[1, 3]:.3f}; {T[2, 3]:.3f}) m")
+    fig.tight_layout(); plt.show()
+
+if __name__ == '__main__':
+    try:
+        chizma()
+    except ImportError:
+        print("chizma uchun matplotlib kerak: pip install matplotlib")
